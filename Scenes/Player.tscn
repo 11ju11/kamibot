@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bdyq5nxh371ty"]
+
+[ext_resource type="Script" uid="uid://vumjvb3qyees" path="res://Scripts/PlayerScript.gd" id="1_rpqav"]
+[ext_resource type="Texture2D" uid="uid://bxoc7tcw4fbfe" path="res://icon.svg" id="2_kyqiw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gntrk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_kyqiw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dewec"]
+radius = 8.0
+height = 26.0
+
+[node name="Player" type="CharacterBody2D" unique_id=58022225]
+script = ExtResource("1_rpqav")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2061974722]
+scale = Vector2(0.125, 0.203125)
+sprite_frames = SubResource("SpriteFrames_gntrk")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=870132687]
+shape = SubResource("CapsuleShape2D_dewec")
