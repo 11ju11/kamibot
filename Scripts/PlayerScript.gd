@@ -2,8 +2,8 @@ extends CharacterBody2D
 
 @onready var jump_coyote: Timer = $JumpCoyote
 @onready var jump_buffer: Timer = $JumpBuffer
-const JumpBufferTime = 0.3 #secconds
-const JumpCoyoteTIme = 0.3 #secconds
+const JumpBufferTime = 0.15 #secconds
+const JumpCoyoteTIme = 0.15 #secconds
 var IsOnFloor = false
 var WasOnFLoor = false
 
@@ -18,7 +18,7 @@ const HeavyGravity = Gravity * 3
 const HeavyGravityApplySpeed = JumpVelocity * 0.9
 
 func _physics_process(delta: float) -> void:
-	print("Coyote: "+ str(jump_coyote.time_left) + "n Buffer: "+ str(jump_buffer.time_left))
+	print("Coyote: "+ str(jump_coyote.time_left) + "\nBuffer: "+ str(jump_buffer.time_left) + "\n")
 	# Gravity
 	if not is_on_floor():
 		if velocity.y > HeavyGravityApplySpeed:
