@@ -74,3 +74,12 @@ func jump():
 	velocity.y += JumpVelocity
 	jump_coyote.stop()
 	jump_buffer.stop()
+
+
+
+
+
+
+func _on_area_2d_area_entered(area: Area2D) -> void: #função para detectar dano (colide com objetos na layer 2)
+	if area.collision_layer == 2:
+		pass
