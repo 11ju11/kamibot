@@ -50,7 +50,11 @@ func _physics_process(delta: float) -> void:
 		IsOnFloor = false
 	
 	if IsOnFloor and not WasOnFLoor and not jump_buffer.is_stopped():
-		jump()
+		if Input.is_action_pressed("Jump"):
+			jump()
+		else:
+			jump()
+			velocity.y /= 3
 	if not IsOnFloor and WasOnFLoor and velocity.y >=0:
 		jump_coyote.start(JumpCoyoteTIme)
 	
