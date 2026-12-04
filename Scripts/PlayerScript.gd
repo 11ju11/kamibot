@@ -1,44 +1,54 @@
 extends CharacterBody2D
 
+@export var State = "Normal" #"Normal, Jumping, JumpingAfterGrapple, LetGoOfGrapple"
+
+@onready var GraplingLogic: Node2D = $GraplingHookLogic
+
+
 @onready var jump_coyote: Timer = $JumpCoyote
 @onready var jump_buffer: Timer = $JumpBuffer
-const JumpBufferTime = 0.15 #secconds
+const JumpBufferTime = 0.15 #seccondsd
 const JumpCoyoteTIme = 0.15 #secconds
 var IsOnFloor = false
 var WasOnFLoor = false
 
+
 const HorizontalMaxSpeed = 300
 const HorizontalAceleration = 40
-const HorizontalDeceleration = 80
+const HorizontalDeceleration = 100
+const GraplingHorizontalAceleration = 100
 
 const JumpVelocity = -245
+const MaximumGrapleLaunchVelocity = -600
+const PastMaximumGrapleLaunchVelocityPenalty = 0.7
 
 const Gravity = 300
 const HeavyGravity = Gravity * 3
 const HeavyGravityApplySpeed = JumpVelocity * 0.9
 
+
+
 func _physics_process(delta: float) -> void:
-	print("Coyote: "+ str(jump_coyote.time_left) + "\nBuffer: "+ str(jump_buffer.time_left) + "\n")
+
+
 	# Gravity
 	if not is_on_floor():
-		if velocity.y > HeavyGravityApplySpeed:
+		if ((velocity.y > HeavyGravityApplySpeed) and not GraplingLogic.Attatched) or State == "JumpingAfterGrapple" or State == "LetGoOfGrapple":
 			velocity.y += HeavyGravity * delta
+			#print("Applying HEAVY grav")
 		else:
 			velocity.y += Gravity * delta
-
-
-
-
+			#print("Applying Normal grav")
 
 	# Handle Jump
 	
-	
-	
 	if Input.is_action_just_pressed("Jump"):
-		if is_on_floor() or not jump_coyote.is_stopped():
-			if not jump_coyote.is_stopped():
-				velocity.y = 0
+		if is_on_floor() or not jump_coyote.is_stopped() or GraplingLogic.Attatched:
 			jump()
+			if GraplingLogic.Attatched:
+				GraplingLogic.Detatch()
+				State = "JumpingAfterGrapple"
+				ApplyGravityPenaltyAfterGrapple()
 		else:
 			jump_buffer.start(JumpBufferTime)
 	elif Input.is_action_just_released("Jump") and not is_on_floor() and velocity.y < 0:
@@ -62,11 +72,16 @@ func _physics_process(delta: float) -> void:
 
 	# Horizontal Movement
 	var direction := Input.get_axis("Left", "Right")
-	if direction and abs(velocity.x) <= HorizontalMaxSpeed:
-		velocity.x += direction * HorizontalAceleration
+	if not GraplingLogic.Attatched:
+		if direction:
+			if abs(velocity.x) <= HorizontalMaxSpeed:
+				velocity.x = move_toward(velocity.x, direction * HorizontalMaxSpeed, HorizontalAceleration)
+			else:
+				velocity.x = move_toward(velocity.x, direction * HorizontalMaxSpeed, HorizontalAceleration/4)
+		else:
+			velocity.x = move_toward(velocity.x, 0.0, HorizontalDeceleration)
 	else:
-		velocity.x = move_toward(velocity.x, 0, HorizontalDeceleration)
-
+		velocity.x += direction * GraplingHorizontalAceleration * delta
 	move_and_slide()
 	
 	
@@ -74,11 +89,16 @@ func jump():
 	velocity.y += JumpVelocity
 	jump_coyote.stop()
 	jump_buffer.stop()
+	State = "Jumping"
 
 
 
 
-
+func ApplyGravityPenaltyAfterGrapple():
+	if velocity.y < MaximumGrapleLaunchVelocity:
+					print("applied penalty")
+					velocity.y = clamp(velocity.y * PastMaximumGrapleLaunchVelocityPenalty, MaximumGrapleLaunchVelocity, 99999999999)
+	
 
 func _on_area_2d_area_entered(area: Area2D) -> void: #função para detectar dano (colide com objetos na layer 2)
 	if area.collision_layer == 2:

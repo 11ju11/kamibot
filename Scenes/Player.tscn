@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://vumjvb3qyees" path="res://Scripts/PlayerScript.gd" id="1_rpqav"]
 [ext_resource type="Texture2D" uid="uid://bxoc7tcw4fbfe" path="res://icon.svg" id="2_kyqiw"]
+[ext_resource type="Script" uid="uid://t7yymeeo3315" path="res://Scenes/grapling_hook_logic.gd" id="3_gntrk"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_gntrk"]
 animations = [{
@@ -50,5 +51,23 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1849973902]
 shape = SubResource("RectangleShape2D_kyqiw")
 debug_color = Color(0.8940891, 0.00022294164, 0.78385913, 0.41960785)
+
+[node name="GraplingHookLogic" type="Node2D" parent="." unique_id=1061067469]
+script = ExtResource("3_gntrk")
+
+[node name="GraplingRayCast" type="RayCast2D" parent="GraplingHookLogic" unique_id=1648695902]
+target_position = Vector2(300, 0)
+collision_mask = 4
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="Line2D" type="Line2D" parent="GraplingHookLogic/GraplingRayCast" unique_id=371527593]
+points = PackedVector2Array(300, 0, 0, 0)
+width = 2.485
+default_color = Color(0, 0, 1, 0.05490196)
+
+[node name="Rope" type="Line2D" parent="GraplingHookLogic" unique_id=798268896]
+points = PackedVector2Array(0, 0, 100, 0)
+width = 0.55
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
