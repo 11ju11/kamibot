@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://jpyghokwa3op"]
 
 [ext_resource type="PackedScene" uid="uid://bdyq5nxh371ty" path="res://Scenes/Player.tscn" id="1_iukft"]
+[ext_resource type="Script" uid="uid://d1epksr6nftsc" path="res://Scripts/Debug.gd" id="1_kldst"]
 [ext_resource type="Texture2D" uid="uid://bxoc7tcw4fbfe" path="res://icon.svg" id="2_gl6un"]
 [ext_resource type="PackedScene" uid="uid://c1gqlsybqmywp" path="res://Scenes/GrappleBlockPlaceholder.tscn" id="3_j5yw3"]
 
@@ -140,6 +141,7 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_j5yw3")
 
 [node name="Root" type="Node2D" unique_id=131606945]
+script = ExtResource("1_kldst")
 
 [node name="Player" parent="." unique_id=58022225 instance=ExtResource("1_iukft")]
 position = Vector2(-5, -146)

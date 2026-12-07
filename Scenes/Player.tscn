@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://vumjvb3qyees" path="res://Scripts/PlayerScript.gd" id="1_rpqav"]
 [ext_resource type="Texture2D" uid="uid://bxoc7tcw4fbfe" path="res://icon.svg" id="2_kyqiw"]
-[ext_resource type="Script" uid="uid://t7yymeeo3315" path="res://Scenes/grapling_hook_logic.gd" id="3_gntrk"]
+[ext_resource type="Script" uid="uid://t7yymeeo3315" path="res://Scripts/grapling_hook_logic.gd" id="3_gntrk"]
+[ext_resource type="Script" uid="uid://d0yqwxhfmdn3p" path="res://Scripts/ShieldLogic.gd" id="4_dewec"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_gntrk"]
 animations = [{
@@ -10,12 +11,12 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_kyqiw")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }, {
 "frames": [],
-"loop": true,
+"loop": 1,
 "name": &"new_animation",
 "speed": 5.0
 }]
@@ -26,6 +27,9 @@ height = 26.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kyqiw"]
 size = Vector2(12, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mn0vw"]
+size = Vector2(128, 128)
 
 [node name="Player" type="CharacterBody2D" unique_id=58022225]
 script = ExtResource("1_rpqav")
@@ -44,11 +48,11 @@ one_shot = true
 [node name="JumpCoyote" type="Timer" parent="." unique_id=563168601]
 one_shot = true
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1006460519]
-collision_layer = 2
+[node name="DamageDetection" type="Area2D" parent="." unique_id=1006460519]
+collision_layer = 3
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1849973902]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageDetection" unique_id=1849973902]
 shape = SubResource("RectangleShape2D_kyqiw")
 debug_color = Color(0.8940891, 0.00022294164, 0.78385913, 0.41960785)
 
@@ -70,4 +74,24 @@ default_color = Color(0, 0, 1, 0.05490196)
 points = PackedVector2Array(0, 0, 100, 0)
 width = 0.55
 
-[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[node name="Shield" type="Node2D" parent="." unique_id=1242985313]
+script = ExtResource("4_dewec")
+
+[node name="Sprite2D" type="Sprite2D" parent="Shield" unique_id=383670126]
+position = Vector2(30, 0)
+scale = Vector2(0.171875, 0.359375)
+texture = ExtResource("2_kyqiw")
+
+[node name="Area2D" type="Area2D" parent="Shield" unique_id=33290876 groups=["Shield"]]
+position = Vector2(30, 0)
+scale = Vector2(0.171875, 0.359375)
+collision_layer = 8
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Shield/Area2D" unique_id=934709554]
+shape = SubResource("RectangleShape2D_mn0vw")
+
+[connection signal="area_entered" from="DamageDetection" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_entered" from="Shield/Area2D" to="Shield" method="_on_area_2d_area_entered"]

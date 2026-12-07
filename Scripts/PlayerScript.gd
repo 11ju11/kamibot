@@ -99,7 +99,3 @@ func ApplyGravityPenaltyAfterGrapple():
 					print("applied penalty")
 					velocity.y = clamp(velocity.y * PastMaximumGrapleLaunchVelocityPenalty, MaximumGrapleLaunchVelocity, 99999999999)
 	
-
-func _on_area_2d_area_entered(area: Area2D) -> void: #função para detectar dano (colide com objetos na layer 2)
-	if area.collision_layer == 2:
-		pass
