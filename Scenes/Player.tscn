@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://t7yymeeo3315" path="res://Scripts/grapling_hook_logic.gd" id="3_gntrk"]
 [ext_resource type="Script" uid="uid://d0yqwxhfmdn3p" path="res://Scripts/ShieldLogic.gd" id="4_dewec"]
 [ext_resource type="Script" uid="uid://gpgxwgwbiea4" path="res://Scripts/DashLogic.gd" id="5_dash"]
+[ext_resource type="Script" uid="uid://dnde0ig0cj7v2" path="res://Scripts/InvisibilidadeLogic.gd" id="6_invis"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_gntrk"]
 animations = [{
@@ -96,6 +97,9 @@ shape = SubResource("RectangleShape2D_mn0vw")
 
 [node name="Dash" type="Node" parent="."]
 script = ExtResource("5_dash")
+
+[node name="Invisibilidade" type="Node" parent="."]
+script = ExtResource("6_invis")
 
 [connection signal="area_entered" from="DamageDetection" to="." method="_on_damage_detection_area_entered"]
 [connection signal="area_entered" from="Shield/Area2D" to="Shield" method="_on_area_2d_area_entered"]

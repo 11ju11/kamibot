@@ -25,6 +25,16 @@ func _physics_process(delta: float) -> void:
 	if InsideWalkRange == false:
 		OrientYourself()
 	
+	# invisibilidade: se o player sumiu enquanto eu atacava, perco ele de vista
+	if State == "Attacking" and not PlayerVisivel(Player):
+		PerderPlayer()
+	# se ele ficou visivel de novo ja dentro do cone o area_entered nao dispara, entao confere aqui
+	elif State == "Searching" and ConeOfVision.monitoring:
+		for area in ConeOfVision.get_overlapping_areas():
+			if area.is_in_group("Player") and PlayerVisivel(area):
+				_on_cone_of_vision_area_entered(area)
+				break
+	
 	
 	if State == 'Searching':
 	# Add the gravity.
@@ -83,6 +93,8 @@ func _on_walk_til_here_area_entered(area: Area2D) -> void:
 		InsideWalkRange = true
 
 func _on_cone_of_vision_area_entered(area: Area2D) -> void:
+	if not PlayerVisivel(area):
+		return
 	
 	Player = area
 	State = "Attacking"
@@ -93,9 +105,21 @@ func _on_cone_of_vision_area_entered(area: Area2D) -> void:
 
 
 func _on_agro_range_area_exited(_area: Area2D) -> void:
+	PerderPlayer()
+
+
+func PerderPlayer():
 	State = "Searching"
 	
 	VisualConeOfvision.show()
 	ConeOfVision.monitoring = true
 	AgroRange.monitoring = false
 	OrientYourself()
+
+
+# o Player aqui e a area DamageDetection, quem tem o Invisivel e o pai dela (o player mesmo)
+func PlayerVisivel(area) -> bool:
+	if area == null:
+		return false
+	var dono = area.get_parent()
+	return not ("Invisivel" in dono and dono.Invisivel)

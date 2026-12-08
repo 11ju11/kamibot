@@ -32,8 +32,8 @@ const HABILIDADES = [
 		"id": "invisibilidade",
 		"nome": "INVISIBILIDADE",
 		"cor": "vermelho",
-		"pronta": false,
-		"desc": "Passa despercebido por câmeras e inimigos enquanto durar.",
+		"pronta": true,
+		"desc": "Some por 3 segundos e os inimigos param de te ver (botão direito). Bala já atirada ainda acerta. Câmeras: em breve.",
 	},
 	{
 		"id": "morph",
@@ -64,6 +64,7 @@ var veio_do_menu := false
 # o que fica equipado quando roda o Game direto pelo F6.
 # o grapple e o dash usam o mesmo botao, entao so da pra testar um de cada vez:
 # troca "grapple" por "dash" aqui pra testar o dash
+# mesma coisa no vermelho: troca "escudo" por "invisibilidade" (os dois usam o botao direito)
 const EQUIPADAS_TESTE = {
 	"amarelo": "grapple",
 	"vermelho": "escudo",

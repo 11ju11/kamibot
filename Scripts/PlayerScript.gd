@@ -132,11 +132,32 @@ func TomarDano() -> void:
 
 func SetImortal(valor: bool) -> void:
 	Imortal = valor
-	modulate.a = 0.5 if Imortal else 1.0 # so pra dar pra ver no teste enquanto nao tem animacao
+	AtualizarTransparencia()
 
 	# se o dash acabou ainda dentro de algo que machuca, toma o dano na hora
 	if not Imortal and DamageDetection.has_overlapping_areas():
 		TomarDano()
+
+
+# ---- invisibilidade ----
+# o inimigo olha essa variavel pra saber se enxerga o player
+
+var Invisivel = false
+
+func SetInvisivel(valor: bool) -> void:
+	Invisivel = valor
+	AtualizarTransparencia()
+
+
+# so pra dar pra ver no teste enquanto nao tem animacao
+# invisivel fica mais apagado que o dash pra nao confundir os dois
+func AtualizarTransparencia() -> void:
+	if Invisivel:
+		modulate.a = 0.2
+	elif Imortal:
+		modulate.a = 0.5
+	else:
+		modulate.a = 1.0
 
 
 # sinal do DamageDetection (ligado no Player.tscn)
