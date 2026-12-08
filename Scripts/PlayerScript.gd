@@ -3,6 +3,10 @@ extends CharacterBody2D
 @export var State = "Normal" #"Normal, Jumping, JumpingAfterGrapple, LetGoOfGrapple"
 
 @onready var GraplingLogic: Node2D = $GraplingHookLogic
+@onready var Dash: Node = $Dash
+@onready var DamageDetection: Area2D = $DamageDetection
+
+var Imortal = false # fica true durante o dash
 
 
 @onready var jump_coyote: Timer = $JumpCoyote
@@ -30,7 +34,11 @@ const HeavyGravityApplySpeed = JumpVelocity * 0.9
 
 func _physics_process(delta: float) -> void:
 
-
+	# durante o dash ignora gravidade e controle, so vai reto
+	if Dash.dashing:
+		velocity = Dash.velocidade_dash()
+		move_and_slide()
+		return
 
 	# Gravity
 	if not is_on_floor():
@@ -107,8 +115,30 @@ func ApplyGravityPenaltyAfterGrapple():
 	if velocity.y < MaximumGrapleLaunchVelocity:
 					print("applied penalty")
 					velocity.y = clamp(velocity.y * PastMaximumGrapleLaunchVelocityPenalty, MaximumGrapleLaunchVelocity, 99999999999)
-	
 
 
-func _on_damage_detection_area_entered(area: Area2D) -> void:
-	print('Tomeidano')
+# ---- dano ----
+# ainda nao tem barra de vida, entao por enquanto so printa
+# o contador e pra saber qual hit foi quando ta testando hitbox
+
+var DanosTomados = 0
+
+func TomarDano() -> void:
+	if Imortal:
+		return
+	DanosTomados += 1
+	print("tomei dano " + str(DanosTomados))
+
+
+func SetImortal(valor: bool) -> void:
+	Imortal = valor
+	modulate.a = 0.5 if Imortal else 1.0 # so pra dar pra ver no teste enquanto nao tem animacao
+
+	# se o dash acabou ainda dentro de algo que machuca, toma o dano na hora
+	if not Imortal and DamageDetection.has_overlapping_areas():
+		TomarDano()
+
+
+# sinal do DamageDetection (ligado no Player.tscn)
+func _on_damage_detection_area_entered(_area: Area2D) -> void:
+	TomarDano()
