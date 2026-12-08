@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dolx1aap2w1k7" path="res://Scripts/EnemyLogic.gd" id="1_1vr66"]
 [ext_resource type="Texture2D" uid="uid://bxoc7tcw4fbfe" path="res://icon.svg" id="1_nj8y5"]
+[ext_resource type="Texture2D" uid="uid://rhrtq42nhi2q" path="res://tileset.png" id="3_8p8dk"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1vr66"]
 radius = 22.499998
@@ -10,55 +11,80 @@ height = 59.999992
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mn0vw"]
 size = Vector2(55, 58)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_mn0vw"]
+radius = 179.06982
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rvlsc"]
-size = Vector2(430, 20)
+size = Vector2(435.00012, 170.00002)
 
-[node name="Node2D" type="Node2D" unique_id=2108475399]
+[node name="Inimigo" type="Node2D" unique_id=2108475399]
 
-[node name="Node2D" type="CharacterBody2D" parent="." unique_id=757332918 groups=["Enemy"]]
+[node name="Enemy" type="CharacterBody2D" parent="." unique_id=757332918 groups=["Enemy"]]
 scale = Vector2(0.4, 0.4)
 collision_layer = 33
 script = ExtResource("1_1vr66")
 
-[node name="Sprite2D" type="Sprite2D" parent="Node2D" unique_id=1315878292]
+[node name="Sprite2D" type="Sprite2D" parent="Enemy" unique_id=1315878292]
 scale = Vector2(0.390625, 0.46875)
 texture = ExtResource("1_nj8y5")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D" unique_id=21792672]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" unique_id=21792672]
 shape = SubResource("CapsuleShape2D_1vr66")
 
-[node name="Collision detection" type="Area2D" parent="Node2D" unique_id=1786104111 groups=["Enemy"]]
+[node name="Collision detection" type="Area2D" parent="Enemy" unique_id=1786104111 groups=["Enemy"]]
 collision_layer = 34
 collision_mask = 18
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Collision detection" unique_id=1468904883]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy/Collision detection" unique_id=1468904883]
 shape = SubResource("RectangleShape2D_mn0vw")
 debug_color = Color(0.87229013, 0.00047476173, 0.8454926, 0.41960785)
 
-[node name="ConeOfVision" type="Area2D" parent="Node2D" unique_id=7864597]
+[node name="ConeOfVision" type="Area2D" parent="Enemy" unique_id=7864597]
 collision_layer = 0
 monitorable = false
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Node2D/ConeOfVision" unique_id=2081073095]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Enemy/ConeOfVision" unique_id=2081073095]
 position = Vector2(0, 2.4999998)
 polygon = PackedVector2Array(0, 0, 232.49998, -137.49998, 352.49997, 2.3841858e-07, 232.49998, 137.49998)
 
-[node name="Polygon2D" type="Polygon2D" parent="Node2D/ConeOfVision" unique_id=35151706]
+[node name="Polygon2D" type="Polygon2D" parent="Enemy/ConeOfVision" unique_id=35151706]
+color = Color(1, 0.17254902, 0.45882353, 0.37254903)
 polygon = PackedVector2Array(232.49998, -134.99998, 349.99997, 2.4999998, 229.99998, 137.49998, 0, 0)
 
+[node name="AgroRange" type="Area2D" parent="Enemy" unique_id=2090363911]
+scale = Vector2(2.4999998, 2.4999998)
+collision_layer = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy/AgroRange" unique_id=1299555476]
+shape = SubResource("CircleShape2D_mn0vw")
+debug_color = Color(0.99215686, 0, 0.5137255, 0.08235294)
+
 [node name="WalkTilHere" type="Area2D" parent="." unique_id=1333146652 groups=["WalkTilHere"]]
+position = Vector2(0, -0.99999994)
 scale = Vector2(0.4, 0.4)
 collision_layer = 0
 collision_mask = 32
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WalkTilHere" unique_id=1899413291]
+position = Vector2(-2.4999986, 0)
+scale = Vector2(0.9999995, 0.9999995)
 shape = SubResource("RectangleShape2D_rvlsc")
 
 [node name="Sprite2D" type="Sprite2D" parent="WalkTilHere" unique_id=84443010]
-visible = false
 modulate = Color(0, 0, 1, 1)
 scale = Vector2(3.3593748, 0.15624999)
 texture = ExtResource("1_nj8y5")
 
-[connection signal="area_entered" from="Node2D/ConeOfVision" to="Node2D" method="_on_cone_of_vision_area_entered"]
-[connection signal="area_exited" from="WalkTilHere" to="Node2D" method="_on_walk_til_here_area_exited"]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1934618618]
+scale = Vector2(0.0234375, 0.0234375)
+texture = ExtResource("3_8p8dk")
+
+[node name="AttackCooldown" type="Timer" parent="." unique_id=1392576549]
+one_shot = true
+
+[connection signal="area_entered" from="Enemy/ConeOfVision" to="Enemy" method="_on_cone_of_vision_area_entered"]
+[connection signal="area_exited" from="Enemy/AgroRange" to="Enemy" method="_on_agro_range_area_exited"]
+[connection signal="area_entered" from="WalkTilHere" to="Enemy" method="_on_walk_til_here_area_entered"]
+[connection signal="area_exited" from="WalkTilHere" to="Enemy" method="_on_walk_til_here_area_exited"]

@@ -1004,4 +1004,4 @@ Layer 6 = enemy
 "
 
 [node name="Node2D" parent="." unique_id=757332918 instance=ExtResource("6_7lihs")]
-position = Vector2(-237, -139)
+position = Vector2(-233, -114)
