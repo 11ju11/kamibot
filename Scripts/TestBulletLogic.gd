@@ -16,8 +16,6 @@ func _process(delta: float) -> void:
 		queue_free()
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
-	print('Bullet Hit shield')
 	
 	if area.is_in_group("Player") or area.is_in_group("Shield"):
-		print('die')
 		queue_free()

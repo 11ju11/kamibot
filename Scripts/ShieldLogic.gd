@@ -33,4 +33,5 @@ func ShieldDown():
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
-	print('ShieldHitBullet')
+	#print('ShieldHitBullet')
+	pass

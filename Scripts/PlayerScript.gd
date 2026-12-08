@@ -108,3 +108,7 @@ func ApplyGravityPenaltyAfterGrapple():
 					print("applied penalty")
 					velocity.y = clamp(velocity.y * PastMaximumGrapleLaunchVelocityPenalty, MaximumGrapleLaunchVelocity, 99999999999)
 	
+
+
+func _on_damage_detection_area_entered(area: Area2D) -> void:
+	print('Tomeidano')

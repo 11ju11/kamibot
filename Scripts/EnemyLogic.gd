@@ -40,7 +40,7 @@ func _physics_process(delta: float) -> void:
 	elif State == "Attacking":
 		
 		if AttackCooldown.is_stopped(): #solta bala a cada 1 segundo
-			print("Attackei")
+			
 			var instance = BulletScene.instantiate() #instantiates the buççet scene
 			
 			instance.position = Enemy.global_position
@@ -83,7 +83,7 @@ func _on_walk_til_here_area_entered(area: Area2D) -> void:
 		InsideWalkRange = true
 
 func _on_cone_of_vision_area_entered(area: Area2D) -> void:
-	print('SeenPlayer')
+	
 	Player = area
 	State = "Attacking"
 	VisualConeOfvision.hide()
@@ -94,7 +94,8 @@ func _on_cone_of_vision_area_entered(area: Area2D) -> void:
 
 func _on_agro_range_area_exited(_area: Area2D) -> void:
 	State = "Searching"
-	print('LeftAgroRange')
+	
 	VisualConeOfvision.show()
 	ConeOfVision.monitoring = true
 	AgroRange.monitoring = false
+	OrientYourself()
