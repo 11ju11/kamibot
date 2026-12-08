@@ -14,15 +14,22 @@ var ForceModifier = Vector2(0.9,1.1)
 var target: Vector2
 
 
+func _ready() -> void:
+	# esconde a linha de mira se o jogador nao escolheu o grapple
+	$GraplingRayCast/Line2D.visible = Loadout.pode_usar("grapple")
+
+
 
 func _physics_process(delta: float) -> void:
 	#print("Attatched:" +  str(Attatched))
 	RayCast.look_at(get_global_mouse_position())
 	
-	if Input.is_action_just_pressed("Graple"):
-		Attach()
-	if Input.is_action_just_released("Graple"):
-		Detatch()
+	# so funciona se o grapple estiver equipado no slot (ver Loadout.gd)
+	if Loadout.pode_usar("grapple"):
+		if Input.is_action_just_pressed("Graple"):
+			Attach()
+		if Input.is_action_just_released("Graple"):
+			Detatch()
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 	if Attatched:

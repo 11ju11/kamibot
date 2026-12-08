@@ -11,6 +11,8 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 
 	look_at(get_global_mouse_position())
+	if not Loadout.pode_usar("escudo"):
+		return
 	if Input.is_action_just_pressed("Shield"):
 		ShieldUp()
 	if Input.is_action_just_released("Shield"):

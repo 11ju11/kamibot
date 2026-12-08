@@ -1,0 +1,365 @@
+[gd_scene format=3 uid="uid://btf6rpmcr17ym"]
+
+[ext_resource type="Script" uid="uid://dcv4sasmvsesf" path="res://Scripts/SelecaoHabilidades.gd" id="1_selecao"]
+[ext_resource type="Script" uid="uid://c160qtr17kkmi" path="res://Scripts/FundoGrade.gd" id="2_fundo"]
+
+[sub_resource type="StyleBoxFlat" id="CaixaAmarela"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.05, 0.07, 0.2, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.78, 0.15, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="CaixaVermelha"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.05, 0.07, 0.2, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.32, 0.26, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="CaixaVerde"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.05, 0.07, 0.2, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.35, 0.92, 0.4, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="CaixaNeutra"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.05, 0.07, 0.2, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.45, 0.55, 0.9, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="Cabecalho"]
+content_margin_left = 20.0
+content_margin_top = 4.0
+content_margin_right = 20.0
+content_margin_bottom = 4.0
+bg_color = Color(0.05, 0.07, 0.2, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.35, 1, 0.5, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="JogarNormal"]
+bg_color = Color(1, 0.78, 0.15, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.45, 0.28, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="JogarHover"]
+bg_color = Color(1, 0.9, 0.45, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="JogarPressionado"]
+bg_color = Color(0.85, 0.6, 0.05, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.45, 0.28, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="JogarDesativado"]
+bg_color = Color(0.3, 0.27, 0.18, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.2, 0.17, 0.1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="VoltarNormal"]
+bg_color = Color(0.45, 0.1, 0.1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.32, 0.26, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="VoltarHover"]
+bg_color = Color(0.65, 0.16, 0.14, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="Foco"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.9)
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="SelecaoHabilidades" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_selecao")
+
+[node name="Fundo" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_fundo")
+
+[node name="Desenho" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Cabecalho" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.38
+anchor_top = 0.03
+anchor_right = 0.62
+anchor_bottom = 0.11
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Cabecalho")
+
+[node name="Titulo" type="Label" parent="Cabecalho"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 30
+text = "KAMIBOT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CaixaAmarela" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.04
+anchor_top = 0.17
+anchor_right = 0.32
+anchor_bottom = 0.47
+theme_override_styles/panel = SubResource("CaixaAmarela")
+
+[node name="Coluna" type="VBoxContainer" parent="CaixaAmarela"]
+layout_mode = 2
+
+[node name="Titulo" type="Label" parent="CaixaAmarela/Coluna"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.15, 1)
+theme_override_font_sizes/font_size = 20
+text = "AMARELAS"
+
+[node name="ListaAmarela" type="VBoxContainer" parent="CaixaAmarela/Coluna"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CaixaInfo" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.04
+anchor_top = 0.53
+anchor_right = 0.32
+anchor_bottom = 0.84
+mouse_filter = 2
+theme_override_styles/panel = SubResource("CaixaNeutra")
+
+[node name="Coluna" type="VBoxContainer" parent="CaixaInfo"]
+layout_mode = 2
+
+[node name="Titulo" type="Label" parent="CaixaInfo/Coluna"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.55, 0.9, 1)
+theme_override_font_sizes/font_size = 20
+text = "SLOTS EQUIPADOS"
+
+[node name="ListaSlots" type="VBoxContainer" parent="CaixaInfo/Coluna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Espaco" type="Control" parent="CaixaInfo/Coluna"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+
+[node name="LabelDescricao" type="Label" parent="CaixaInfo/Coluna"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.85, 1, 0.85)
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+
+[node name="CaixaVermelha" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.68
+anchor_top = 0.17
+anchor_right = 0.96
+anchor_bottom = 0.47
+theme_override_styles/panel = SubResource("CaixaVermelha")
+
+[node name="Coluna" type="VBoxContainer" parent="CaixaVermelha"]
+layout_mode = 2
+
+[node name="Titulo" type="Label" parent="CaixaVermelha/Coluna"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.32, 0.26, 1)
+theme_override_font_sizes/font_size = 20
+text = "VERMELHAS"
+
+[node name="ListaVermelha" type="VBoxContainer" parent="CaixaVermelha/Coluna"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CaixaVerde" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.68
+anchor_top = 0.53
+anchor_right = 0.96
+anchor_bottom = 0.84
+theme_override_styles/panel = SubResource("CaixaVerde")
+
+[node name="Coluna" type="VBoxContainer" parent="CaixaVerde"]
+layout_mode = 2
+
+[node name="Titulo" type="Label" parent="CaixaVerde/Coluna"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.92, 0.4, 1)
+theme_override_font_sizes/font_size = 20
+text = "VERDES"
+
+[node name="ListaVerde" type="VBoxContainer" parent="CaixaVerde/Coluna"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Dica" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.25
+anchor_top = 0.89
+anchor_right = 0.75
+anchor_bottom = 0.97
+theme_override_colors/font_color = Color(0.8, 0.85, 1, 0.6)
+theme_override_font_sizes/font_size = 15
+text = "Clique numa habilidade pra equipar  •  1 slot de cada cor"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BotaoVoltar" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.04
+anchor_top = 0.89
+anchor_right = 0.2
+anchor_bottom = 0.97
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("VoltarNormal")
+theme_override_styles/hover = SubResource("VoltarHover")
+theme_override_styles/pressed = SubResource("VoltarNormal")
+theme_override_styles/focus = SubResource("Foco")
+text = "VOLTAR"
+
+[node name="BotaoJogar" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.8
+anchor_top = 0.89
+anchor_right = 0.96
+anchor_bottom = 0.97
+theme_override_colors/font_color = Color(0.15, 0.08, 0, 1)
+theme_override_colors/font_hover_color = Color(0.15, 0.08, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.15, 0.08, 0, 1)
+theme_override_colors/font_focus_color = Color(0.15, 0.08, 0, 1)
+theme_override_colors/font_disabled_color = Color(0.6, 0.55, 0.4, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("JogarNormal")
+theme_override_styles/hover = SubResource("JogarHover")
+theme_override_styles/pressed = SubResource("JogarPressionado")
+theme_override_styles/disabled = SubResource("JogarDesativado")
+theme_override_styles/focus = SubResource("Foco")
+text = "JOGAR"

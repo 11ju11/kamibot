@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c1gqlsybqmywp" path="res://Scenes/GrappleBlockPlaceholder.tscn" id="3_j5yw3"]
 [ext_resource type="Texture2D" uid="uid://rhrtq42nhi2q" path="res://tileset.png" id="4_b2bpf"]
 [ext_resource type="PackedScene" uid="uid://dg4hx5m3oviay" path="res://Scenes/inimigo.tscn" id="6_7lihs"]
+[ext_resource type="PackedScene" uid="uid://dxi44nkmafqui" path="res://Scenes/HudMenu.tscn" id="7_hudmenu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fgofq"]
 texture = ExtResource("4_b2bpf")
@@ -1026,3 +1027,5 @@ position = Vector2(1261, -110)
 
 [node name="Sprite2D13" parent="." unique_id=2063794734 instance=ExtResource("3_j5yw3")]
 position = Vector2(2032, -66)
+
+[node name="HudMenu" parent="." instance=ExtResource("7_hudmenu")]
