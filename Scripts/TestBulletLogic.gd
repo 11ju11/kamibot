@@ -9,7 +9,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	
+
 	position += Velocity
 	
 	if DespawnTimer.is_stopped():
@@ -18,5 +18,6 @@ func _process(delta: float) -> void:
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	print('Bullet Hit shield')
 	
-	if area.get_collision_layer_value(4) or area.get_collision_layer_value(2):
+	if area.is_in_group("Player") or area.is_in_group("Shield"):
+		print('die')
 		queue_free()

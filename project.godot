@@ -15,6 +15,11 @@ run/main_scene="uid://jpyghokwa3op"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[global_group]
+
+Player=""
+Shield=""
+
 [input]
 
 Jump={
