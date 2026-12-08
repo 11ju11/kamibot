@@ -31,6 +31,7 @@ const HeavyGravityApplySpeed = JumpVelocity * 0.9
 func _physics_process(delta: float) -> void:
 
 
+
 	# Gravity
 	if not is_on_floor():
 		if ((velocity.y > HeavyGravityApplySpeed) and not GraplingLogic.Attatched) or State == "JumpingAfterGrapple" or State == "LetGoOfGrapple":
@@ -44,18 +45,26 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("Jump"):
 		if is_on_floor() or not jump_coyote.is_stopped() or GraplingLogic.Attatched:
-			jump()
+			
 			if GraplingLogic.Attatched:
+				jump()
 				GraplingLogic.Detatch()
 				State = "JumpingAfterGrapple"
 				ApplyGravityPenaltyAfterGrapple()
+			else:
+				velocity.y = 0
+				jump()
 		else:
 			jump_buffer.start(JumpBufferTime)
+			State = 'Jumping'
 	elif Input.is_action_just_released("Jump") and not is_on_floor() and velocity.y < 0:
 		velocity.y /= 3
 	
+	#print(State)
+	
 	if is_on_floor():
 		IsOnFloor = true
+		State = "Normal"
 	else:
 		IsOnFloor = false
 	

@@ -83,7 +83,7 @@ scale = Vector2(0.171875, 0.359375)
 texture = ExtResource("2_kyqiw")
 
 [node name="Area2D" type="Area2D" parent="Shield" unique_id=33290876 groups=["Shield"]]
-position = Vector2(30, 0)
+position = Vector2(31, 1)
 scale = Vector2(0.171875, 0.359375)
 collision_layer = 8
 collision_mask = 2
