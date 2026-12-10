@@ -14,3 +14,9 @@ export_credentials.cfg
 .mono/
 data_*/
 mono_crash.*.json
+
+# Ferramentas de desenvolvimento (não fazem parte do projeto)
+node_modules/
+package.json
+package-lock.json
+.opencode/

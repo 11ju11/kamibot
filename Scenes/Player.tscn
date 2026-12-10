@@ -5,22 +5,7 @@
 [ext_resource type="Script" uid="uid://t7yymeeo3315" path="res://Scripts/grapling_hook_logic.gd" id="3_gntrk"]
 [ext_resource type="Script" uid="uid://d0yqwxhfmdn3p" path="res://Scripts/ShieldLogic.gd" id="4_dewec"]
 [ext_resource type="Script" uid="uid://gpgxwgwbiea4" path="res://Scripts/DashLogic.gd" id="5_dash"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_gntrk"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_kyqiw")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}, {
-"frames": [],
-"loop": 1,
-"name": &"new_animation",
-"speed": 5.0
-}]
+[ext_resource type="SpriteFrames" uid="uid://bc6nfmy1fqfxo" path="res://assets/resources/player_frames.tres" id="6_frames"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dewec"]
 radius = 8.0
@@ -36,9 +21,11 @@ size = Vector2(128, 128)
 script = ExtResource("1_rpqav")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2061974722]
-scale = Vector2(0.125, 0.203125)
-sprite_frames = SubResource("SpriteFrames_gntrk")
-autoplay = "default"
+texture_filter = 1
+sprite_frames = ExtResource("6_frames")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=870132687]
 shape = SubResource("CapsuleShape2D_dewec")

@@ -5,8 +5,10 @@ extends CharacterBody2D
 @onready var GraplingLogic: Node2D = $GraplingHookLogic
 @onready var Dash: Node = $Dash
 @onready var DamageDetection: Area2D = $DamageDetection
+@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
 var Imortal = false # fica true durante o dash
+var _current_anim := ""
 
 
 @onready var jump_coyote: Timer = $JumpCoyote
@@ -38,6 +40,7 @@ func _physics_process(delta: float) -> void:
 	if Dash.dashing:
 		velocity = Dash.velocidade_dash()
 		move_and_slide()
+		_update_animation()
 		return
 
 	# Gravity
@@ -100,8 +103,30 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x += direction * GraplingHorizontalAceleration * delta
 	move_and_slide()
-	
-	
+	_update_animation()
+
+
+# ---- animacao (sprite do Ewo vindo do projeto kami-bot) ----
+func _update_animation() -> void:
+	var next := "idle"
+	if Dash.dashing:
+		next = "roll"
+	elif not is_on_floor():
+		next = "jump"
+	elif abs(velocity.x) > 15.0:
+		next = "run"
+
+	if next != _current_anim:
+		_current_anim = next
+		if anim.sprite_frames != null and anim.sprite_frames.has_animation(next):
+			anim.play(next)
+
+	if velocity.x < -1.0:
+		anim.flip_h = true
+	elif velocity.x > 1.0:
+		anim.flip_h = false
+
+
 func jump():
 	velocity.y += JumpVelocity
 	jump_coyote.stop()

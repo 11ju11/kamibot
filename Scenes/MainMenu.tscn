@@ -1,83 +1,14 @@
 [gd_scene format=3 uid="uid://colu5bx4qa17n"]
 
-[ext_resource type="Script" uid="uid://b104o5mcfhbdn" path="res://Scripts/MainMenu.gd" id="1_menu"]
-[ext_resource type="Script" uid="uid://c160qtr17kkmi" path="res://Scripts/FundoGrade.gd" id="2_fundo"]
-
-[sub_resource type="StyleBoxFlat" id="Moldura"]
-draw_center = false
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.35, 1, 0.5, 0.8)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-
-[sub_resource type="StyleBoxFlat" id="BotaoNormal"]
-content_margin_left = 24.0
-content_margin_top = 10.0
-content_margin_right = 24.0
-content_margin_bottom = 10.0
-bg_color = Color(1, 0.78, 0.15, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.45, 0.28, 0, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="BotaoHover"]
-content_margin_left = 24.0
-content_margin_top = 10.0
-content_margin_right = 24.0
-content_margin_bottom = 10.0
-bg_color = Color(1, 0.9, 0.45, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="BotaoPressionado"]
-content_margin_left = 24.0
-content_margin_top = 10.0
-content_margin_right = 24.0
-content_margin_bottom = 10.0
-bg_color = Color(0.85, 0.6, 0.05, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.45, 0.28, 0, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="Foco"]
-draw_center = false
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 1, 1, 0.9)
-expand_margin_left = 4.0
-expand_margin_top = 4.0
-expand_margin_right = 4.0
-expand_margin_bottom = 4.0
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+[ext_resource type="Script" path="res://Scripts/MainMenu.gd" id="1_title"]
+[ext_resource type="Script" path="res://Scripts/PixelUIView.gd" id="2_pixel"]
+[ext_resource type="Theme" uid="uid://lu5rco4pgn3" path="res://assets/resources/ui_theme.tres" id="4_theme"]
+[ext_resource type="Texture2D" uid="uid://qnv8e6t2am71" path="res://assets/free-scrolling-city-backgrounds-pixel-art/1 Backgrounds/1/Night/1.png" id="5_sky"]
+[ext_resource type="Texture2D" uid="uid://coyow3vv8yh1e" path="res://assets/free-scrolling-city-backgrounds-pixel-art/1 Backgrounds/1/Night/2.png" id="6_far"]
+[ext_resource type="Texture2D" uid="uid://bly0c84rttfox" path="res://assets/free-scrolling-city-backgrounds-pixel-art/1 Backgrounds/1/Night/3.png" id="7_mid"]
+[ext_resource type="Texture2D" uid="uid://bls2lc8i8qijy" path="res://assets/free-scrolling-city-backgrounds-pixel-art/1 Backgrounds/1/Night/4.png" id="8_detail"]
+[ext_resource type="Texture2D" uid="uid://6np41blm8648" path="res://assets/free-scrolling-city-backgrounds-pixel-art/1 Backgrounds/1/Night/5.png" id="9_near"]
+[ext_resource type="Script" path="res://Scripts/MenuButton.gd" id="10_menu"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -86,9 +17,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_menu")
+script = ExtResource("1_title")
 
-[node name="Fundo" type="Control" parent="."]
+[node name="Background" type="Control" parent="."]
+clip_contents = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -96,66 +28,251 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("2_fundo")
 
-[node name="Moldura" type="Panel" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 24.0
-offset_top = 24.0
-offset_right = -24.0
-offset_bottom = -24.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="LayerSky" type="TextureRect" parent="Background"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("Moldura")
+texture = ExtResource("5_sky")
+stretch_mode = 4
 
-[node name="Centro" type="CenterContainer" parent="."]
+[node name="LayerFar" type="TextureRect" parent="Background"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("6_far")
+stretch_mode = 4
+
+[node name="LayerMid" type="TextureRect" parent="Background"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("7_mid")
+stretch_mode = 4
+
+[node name="LayerDetail" type="TextureRect" parent="Background"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("8_detail")
+stretch_mode = 4
+
+[node name="LayerNear" type="TextureRect" parent="Background"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("9_near")
+stretch_mode = 4
+
+[node name="PixelView" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("2_pixel")
 
-[node name="Coluna" type="VBoxContainer" parent="Centro"]
-layout_mode = 2
-theme_override_constants/separation = 12
+[node name="UIViewport" type="SubViewport" parent="PixelView"]
+transparent_bg = true
+size = Vector2i(640, 360)
+render_target_update_mode = 4
 
-[node name="Titulo" type="Label" parent="Centro/Coluna"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.78, 0.15, 1)
-theme_override_colors/font_outline_color = Color(0.45, 0.28, 0, 1)
-theme_override_constants/outline_size = 12
-theme_override_font_sizes/font_size = 88
+[node name="UI" type="Control" parent="PixelView/UIViewport"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+theme = ExtResource("4_theme")
+
+[node name="Scrim" type="ColorRect" parent="PixelView/UIViewport/UI"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.02, 0.035, 0.05, 0.3)
+
+[node name="MenuColumn" type="ColorRect" parent="PixelView/UIViewport/UI"]
+layout_mode = 0
+offset_right = 292.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.015, 0.03, 0.045, 0.55)
+
+[node name="ColumnEdge" type="ColorRect" parent="PixelView/UIViewport/UI"]
+layout_mode = 0
+offset_left = 292.0
+offset_right = 293.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.25, 0.82, 1, 0.55)
+
+[node name="Kicker" type="Label" parent="PixelView/UIViewport/UI"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 30.0
+offset_right = 282.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(1, 0.72, 0.28, 1)
+theme_override_font_sizes/font_size = 8
+text = "// UNIDADE DE INFILTRACAO"
+
+[node name="Logo" type="Label" parent="PixelView/UIViewport/UI"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 44.0
+offset_right = 282.0
+offset_bottom = 102.0
+theme_override_colors/font_color = Color(0.82, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 48
 text = "KAMIBOT"
-horizontal_alignment = 1
 
-[node name="Subtitulo" type="Label" parent="Centro/Coluna"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.35, 1, 0.5, 1)
-theme_override_font_sizes/font_size = 18
-text = "// UNIDADE DE INFILTRAÇÃO"
-horizontal_alignment = 1
+[node name="LogoRule" type="ColorRect" parent="PixelView/UIViewport/UI"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 108.0
+offset_right = 204.0
+offset_bottom = 110.0
+mouse_filter = 2
+color = Color(1, 0.72, 0.28, 1)
 
-[node name="Espaco" type="Control" parent="Centro/Coluna"]
-custom_minimum_size = Vector2(0, 40)
-layout_mode = 2
+[node name="Subtitle" type="Label" parent="PixelView/UIViewport/UI"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 116.0
+offset_right = 282.0
+offset_bottom = 130.0
+theme_override_colors/font_color = Color(0.55, 0.65, 0.75, 1)
+theme_override_font_sizes/font_size = 9
+text = "Robo de infiltracao em prototipo"
 
-[node name="BotaoComecar" type="Button" parent="Centro/Coluna"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(260, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_colors/font_color = Color(0.15, 0.08, 0, 1)
-theme_override_colors/font_hover_color = Color(0.15, 0.08, 0, 1)
-theme_override_colors/font_pressed_color = Color(0.15, 0.08, 0, 1)
-theme_override_colors/font_focus_color = Color(0.15, 0.08, 0, 1)
-theme_override_font_sizes/font_size = 28
-theme_override_styles/normal = SubResource("BotaoNormal")
-theme_override_styles/hover = SubResource("BotaoHover")
-theme_override_styles/pressed = SubResource("BotaoPressionado")
-theme_override_styles/focus = SubResource("Foco")
-text = "COMEÇAR"
+[node name="MenuKicker" type="Label" parent="PixelView/UIViewport/UI"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 158.0
+offset_right = 282.0
+offset_bottom = 170.0
+theme_override_colors/font_color = Color(0.32, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 8
+text = "MENU INICIAL"
+
+[node name="MenuRule" type="ColorRect" parent="PixelView/UIViewport/UI"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 173.0
+offset_right = 276.0
+offset_bottom = 174.0
+mouse_filter = 2
+color = Color(0.25, 0.82, 1, 0.45)
+
+[node name="NewGameButton" type="Button" parent="PixelView/UIViewport/UI"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 180.0
+offset_right = 276.0
+offset_bottom = 206.0
+text = "NOVO JOGO"
+script = ExtResource("10_menu")
+
+[node name="Accent" type="ColorRect" parent="PixelView/UIViewport/UI/NewGameButton"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_top = 3.0
+offset_right = 2.0
+offset_bottom = 23.0
+mouse_filter = 2
+color = Color(1, 0.72, 0.28, 1)
+
+[node name="ContinueButton" type="Button" parent="PixelView/UIViewport/UI"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 210.0
+offset_right = 276.0
+offset_bottom = 236.0
+text = "CONTINUAR"
+script = ExtResource("10_menu")
+
+[node name="Accent" type="ColorRect" parent="PixelView/UIViewport/UI/ContinueButton"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_top = 3.0
+offset_right = 2.0
+offset_bottom = 23.0
+mouse_filter = 2
+color = Color(1, 0.72, 0.28, 1)
+
+[node name="ControlsButton" type="Button" parent="PixelView/UIViewport/UI"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 240.0
+offset_right = 276.0
+offset_bottom = 266.0
+text = "CONTROLES"
+script = ExtResource("10_menu")
+
+[node name="Accent" type="ColorRect" parent="PixelView/UIViewport/UI/ControlsButton"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_top = 3.0
+offset_right = 2.0
+offset_bottom = 23.0
+mouse_filter = 2
+color = Color(1, 0.72, 0.28, 1)
+
+[node name="QuitButton" type="Button" parent="PixelView/UIViewport/UI"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 270.0
+offset_right = 276.0
+offset_bottom = 296.0
+text = "SAIR"
+script = ExtResource("10_menu")
+
+[node name="Accent" type="ColorRect" parent="PixelView/UIViewport/UI/QuitButton"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_top = 3.0
+offset_right = 2.0
+offset_bottom = 23.0
+mouse_filter = 2
+color = Color(1, 0.72, 0.28, 1)
+
+[node name="FooterRule" type="ColorRect" parent="PixelView/UIViewport/UI"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 318.0
+offset_right = 276.0
+offset_bottom = 319.0
+mouse_filter = 2
+color = Color(0.25, 0.82, 1, 0.3)
+
+[node name="Footer" type="Label" parent="PixelView/UIViewport/UI"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 324.0
+offset_right = 282.0
+offset_bottom = 338.0
+theme_override_colors/font_color = Color(0.45, 0.55, 0.65, 1)
+theme_override_font_sizes/font_size = 8
+text = "KAMIBOT  //  Versao 0.1"
+
+[node name="BuildTag" type="Label" parent="PixelView/UIViewport/UI"]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 26.0
+offset_right = 612.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(0.55, 0.65, 0.75, 1)
+theme_override_font_sizes/font_size = 8
+text = "MENU INICIAL"
+horizontal_alignment = 2

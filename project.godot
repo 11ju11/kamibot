@@ -19,10 +19,21 @@ config/icon="res://icon.svg"
 
 Loadout="*res://Scripts/Loadout.gd"
 
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
 [global_group]
 
 Player=""
 Shield=""
+
+[gui]
+
+theme/default_font_multichannel_signed_distance_field=true
 
 [input]
 
