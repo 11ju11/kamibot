@@ -1,12 +1,12 @@
 [gd_scene format=4 uid="uid://jpyghokwa3op"]
 
-[ext_resource type="PackedScene" uid="uid://bdyq5nxh371ty" path="res://Scenes/Player.tscn" id="1_iukft"]
-[ext_resource type="Script" uid="uid://d1epksr6nftsc" path="res://Scripts/Debug.gd" id="1_kldst"]
+[ext_resource type="PackedScene" uid="uid://bdyq5nxh371ty" path="res://scenes/gameplay/Player.tscn" id="1_iukft"]
+[ext_resource type="Script" uid="uid://d1epksr6nftsc" path="res://scripts/gameplay/Debug.gd" id="1_kldst"]
 [ext_resource type="Texture2D" uid="uid://bxoc7tcw4fbfe" path="res://icon.svg" id="2_gl6un"]
-[ext_resource type="PackedScene" uid="uid://c1gqlsybqmywp" path="res://Scenes/GrappleBlockPlaceholder.tscn" id="3_j5yw3"]
-[ext_resource type="Texture2D" uid="uid://rhrtq42nhi2q" path="res://tileset.png" id="4_b2bpf"]
-[ext_resource type="PackedScene" uid="uid://dg4hx5m3oviay" path="res://Scenes/inimigo.tscn" id="6_7lihs"]
-[ext_resource type="PackedScene" uid="uid://dxi44nkmafqui" path="res://Scenes/HudMenu.tscn" id="7_hudmenu"]
+[ext_resource type="PackedScene" uid="uid://c1gqlsybqmywp" path="res://scenes/gameplay/GrappleBlockPlaceholder.tscn" id="3_j5yw3"]
+[ext_resource type="Texture2D" uid="uid://rhrtq42nhi2q" path="res://assets/tilesets/tileset.png" id="4_b2bpf"]
+[ext_resource type="PackedScene" uid="uid://dg4hx5m3oviay" path="res://scenes/gameplay/Inimigo.tscn" id="6_7lihs"]
+[ext_resource type="PackedScene" uid="uid://dxi44nkmafqui" path="res://scenes/ui/HudMenu.tscn" id="7_hudmenu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fgofq"]
 texture = ExtResource("4_b2bpf")

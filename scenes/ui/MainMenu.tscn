@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://colu5bx4qa17n"]
 
-[ext_resource type="Script" path="res://Scripts/MainMenu.gd" id="1_title"]
-[ext_resource type="Script" path="res://Scripts/PixelUIView.gd" id="2_pixel"]
-[ext_resource type="Theme" uid="uid://lu5rco4pgn3" path="res://assets/resources/ui_theme.tres" id="4_theme"]
-[ext_resource type="Texture2D" uid="uid://qnv8e6t2am71" path="res://assets/free-scrolling-city-backgrounds-pixel-art/1 Backgrounds/1/Night/1.png" id="5_sky"]
-[ext_resource type="Texture2D" uid="uid://coyow3vv8yh1e" path="res://assets/free-scrolling-city-backgrounds-pixel-art/1 Backgrounds/1/Night/2.png" id="6_far"]
-[ext_resource type="Texture2D" uid="uid://bly0c84rttfox" path="res://assets/free-scrolling-city-backgrounds-pixel-art/1 Backgrounds/1/Night/3.png" id="7_mid"]
-[ext_resource type="Texture2D" uid="uid://bls2lc8i8qijy" path="res://assets/free-scrolling-city-backgrounds-pixel-art/1 Backgrounds/1/Night/4.png" id="8_detail"]
-[ext_resource type="Texture2D" uid="uid://6np41blm8648" path="res://assets/free-scrolling-city-backgrounds-pixel-art/1 Backgrounds/1/Night/5.png" id="9_near"]
-[ext_resource type="Script" path="res://Scripts/MenuButton.gd" id="10_menu"]
+[ext_resource type="Script" path="res://scripts/ui/MainMenu.gd" id="1_title"]
+[ext_resource type="Script" path="res://scripts/ui/PixelUIView.gd" id="2_pixel"]
+[ext_resource type="Theme" uid="uid://lu5rco4pgn3" path="res://assets/ui/theme/ui_theme.tres" id="4_theme"]
+[ext_resource type="Texture2D" uid="uid://qnv8e6t2am71" path="res://assets/ui/backgrounds/city_night/1.png" id="5_sky"]
+[ext_resource type="Texture2D" uid="uid://coyow3vv8yh1e" path="res://assets/ui/backgrounds/city_night/2.png" id="6_far"]
+[ext_resource type="Texture2D" uid="uid://bly0c84rttfox" path="res://assets/ui/backgrounds/city_night/3.png" id="7_mid"]
+[ext_resource type="Texture2D" uid="uid://bls2lc8i8qijy" path="res://assets/ui/backgrounds/city_night/4.png" id="8_detail"]
+[ext_resource type="Texture2D" uid="uid://6np41blm8648" path="res://assets/ui/backgrounds/city_night/5.png" id="9_near"]
+[ext_resource type="Script" path="res://scripts/ui/MenuButton.gd" id="10_menu"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3

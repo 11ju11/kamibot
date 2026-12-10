@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://pajnn35va7x3"]
 
 [ext_resource type="Texture2D" uid="uid://bxoc7tcw4fbfe" path="res://icon.svg" id="1_2nxiv"]
-[ext_resource type="Script" uid="uid://d3yukeucherki" path="res://Scripts/TestBulletLogic.gd" id="2_8nhbd"]
+[ext_resource type="Script" uid="uid://d3yukeucherki" path="res://scripts/tests/TestBulletLogic.gd" id="2_8nhbd"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mn0vw"]
 radius = 64.0

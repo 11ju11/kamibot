@@ -3,7 +3,7 @@ extends CanvasLayer
 # Botao no canto da tela pra voltar pro menu principal (Esc tambem funciona).
 # Ta numa cena separada (HudMenu.tscn) pra dar pra jogar em qualquer fase.
 
-const CENA_MENU = "res://Scenes/MainMenu.tscn"
+const CENA_MENU = "res://scenes/ui/MainMenu.tscn"
 
 @onready var botao: Button = $BotaoMenu
 

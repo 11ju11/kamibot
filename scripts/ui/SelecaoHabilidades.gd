@@ -4,8 +4,8 @@ extends Control
 # Cada caixa e uma cor (amarelo / vermelho / verde) e sai uma linha do robo ate ela.
 # Tem 1 slot por cor: escolher outra da mesma cor troca. Clicar de novo na mesma desequipa.
 
-const CENA_JOGO = "res://Scenes/Game.tscn"
-const CENA_MENU = "res://Scenes/MainMenu.tscn"
+const CENA_JOGO = "res://scenes/gameplay/Game.tscn"
+const CENA_MENU = "res://scenes/ui/MainMenu.tscn"
 
 const COR_ROBO = Color(0.35, 1.0, 0.5)
 

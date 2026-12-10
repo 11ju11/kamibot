@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://bdyq5nxh371ty"]
 
-[ext_resource type="Script" uid="uid://vumjvb3qyees" path="res://Scripts/PlayerScript.gd" id="1_rpqav"]
+[ext_resource type="Script" uid="uid://vumjvb3qyees" path="res://scripts/player/PlayerScript.gd" id="1_rpqav"]
 [ext_resource type="Texture2D" uid="uid://bxoc7tcw4fbfe" path="res://icon.svg" id="2_kyqiw"]
-[ext_resource type="Script" uid="uid://t7yymeeo3315" path="res://Scripts/grapling_hook_logic.gd" id="3_gntrk"]
-[ext_resource type="Script" uid="uid://d0yqwxhfmdn3p" path="res://Scripts/ShieldLogic.gd" id="4_dewec"]
-[ext_resource type="Script" uid="uid://gpgxwgwbiea4" path="res://Scripts/DashLogic.gd" id="5_dash"]
-[ext_resource type="SpriteFrames" uid="uid://bc6nfmy1fqfxo" path="res://assets/resources/player_frames.tres" id="6_frames"]
+[ext_resource type="Script" uid="uid://t7yymeeo3315" path="res://scripts/player/grapling_hook_logic.gd" id="3_gntrk"]
+[ext_resource type="Script" uid="uid://d0yqwxhfmdn3p" path="res://scripts/player/ShieldLogic.gd" id="4_dewec"]
+[ext_resource type="Script" uid="uid://gpgxwgwbiea4" path="res://scripts/player/DashLogic.gd" id="5_dash"]
+[ext_resource type="SpriteFrames" uid="uid://bc6nfmy1fqfxo" path="res://assets/characters/player/player_frames.tres" id="6_frames"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dewec"]
 radius = 8.0

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dg4hx5m3oviay"]
 
-[ext_resource type="Script" uid="uid://dolx1aap2w1k7" path="res://Scripts/EnemyLogic.gd" id="1_1vr66"]
+[ext_resource type="Script" uid="uid://dolx1aap2w1k7" path="res://scripts/enemy/EnemyLogic.gd" id="1_1vr66"]
 [ext_resource type="Texture2D" uid="uid://bxoc7tcw4fbfe" path="res://icon.svg" id="1_nj8y5"]
-[ext_resource type="Texture2D" uid="uid://rhrtq42nhi2q" path="res://tileset.png" id="3_8p8dk"]
+[ext_resource type="Texture2D" uid="uid://rhrtq42nhi2q" path="res://assets/tilesets/tileset.png" id="3_8p8dk"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1vr66"]
 radius = 22.499998

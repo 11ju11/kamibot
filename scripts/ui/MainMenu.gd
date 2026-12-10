@@ -4,7 +4,7 @@ extends Control
 # "Novo jogo" abre a selecao de habilidades feita pelo Gustavo e, de la, o Game.
 # "Continuar" fica desabilitado porque ainda nao existe sistema de save.
 
-const CENA_SELECAO = "res://Scenes/SelecaoHabilidades.tscn"
+const CENA_SELECAO = "res://scenes/ui/SelecaoHabilidades.tscn"
 
 @onready var ui_viewport: SubViewport = $PixelView/UIViewport
 @onready var new_game: Button = $PixelView/UIViewport/UI/NewGameButton

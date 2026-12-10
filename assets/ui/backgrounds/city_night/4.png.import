@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bls2lc8i8qijy"
-path="res://.godot/imported/4.png-450623b7c068faaae560bb1582241a5f.ctex"
+path="res://.godot/imported/4.png-4a3f4e33feb389687702ca0ed221bf43.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/free-scrolling-city-backgrounds-pixel-art/1 Backgrounds/1/Night/4.png"
-dest_files=["res://.godot/imported/4.png-450623b7c068faaae560bb1582241a5f.ctex"]
+source_file="res://assets/ui/backgrounds/city_night/4.png"
+dest_files=["res://.godot/imported/4.png-4a3f4e33feb389687702ca0ed221bf43.ctex"]
 
 [params]
 

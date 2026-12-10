@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://btf6rpmcr17ym"]
 
-[ext_resource type="Script" uid="uid://dcv4sasmvsesf" path="res://Scripts/SelecaoHabilidades.gd" id="1_selecao"]
-[ext_resource type="Script" uid="uid://c160qtr17kkmi" path="res://Scripts/FundoGrade.gd" id="2_fundo"]
+[ext_resource type="Script" uid="uid://dcv4sasmvsesf" path="res://scripts/ui/SelecaoHabilidades.gd" id="1_selecao"]
+[ext_resource type="Script" uid="uid://c160qtr17kkmi" path="res://scripts/ui/FundoGrade.gd" id="2_fundo"]
 
 [sub_resource type="StyleBoxFlat" id="CaixaAmarela"]
 content_margin_left = 14.0
