@@ -450,6 +450,18 @@ shader_parameter/vhs_intensity = 0.8
 shader_parameter/opacity = 0.08
 shader_parameter/double_vision_split = 0.0015
 
+[sub_resource type="RectangleShape2D" id="WallShapeTall"]
+size = Vector2(48, 2400)
+
+[sub_resource type="RectangleShape2D" id="Plat128x24"]
+size = Vector2(154, 26)
+
+[sub_resource type="RectangleShape2D" id="Plat192x24"]
+size = Vector2(230, 26)
+
+[sub_resource type="RectangleShape2D" id="Plat96x24"]
+size = Vector2(115, 26)
+
 [node name="Root" type="Node2D" unique_id=131606945]
 script = ExtResource("1_kldst")
 
@@ -617,6 +629,78 @@ position = Vector2(1364, 240)
 [node name="TurretCamera" parent="." instance=ExtResource("9_turretcam")]
 position = Vector2(600, 380)
 rotation = 3.1415927
+
+[node name="ParedeInvisivelEsq" type="StaticBody2D" parent="."]
+position = Vector2(-620, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParedeInvisivelEsq"]
+shape = SubResource("WallShapeTall")
+
+[node name="ParedeInvisivelDir" type="StaticBody2D" parent="."]
+position = Vector2(2380, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParedeInvisivelDir"]
+shape = SubResource("WallShapeTall")
+
+[node name="Plataforma1" type="StaticBody2D" parent="."]
+position = Vector2(120, -40)
+
+[node name="Sprite2D" type="Sprite2D" parent="Plataforma1"]
+modulate = Color(0.28, 0.38, 0.5, 1)
+scale = Vector2(1.2, 0.2)
+texture = ExtResource("2_gl6un")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plataforma1"]
+shape = SubResource("Plat128x24")
+
+[node name="Plataforma2" type="StaticBody2D" parent="."]
+position = Vector2(520, -120)
+
+[node name="Sprite2D" type="Sprite2D" parent="Plataforma2"]
+modulate = Color(0.28, 0.38, 0.5, 1)
+scale = Vector2(1.8, 0.2)
+texture = ExtResource("2_gl6un")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plataforma2"]
+shape = SubResource("Plat192x24")
+
+[node name="Plataforma3" type="StaticBody2D" parent="."]
+position = Vector2(980, 20)
+
+[node name="Sprite2D" type="Sprite2D" parent="Plataforma3"]
+modulate = Color(0.28, 0.38, 0.5, 1)
+scale = Vector2(0.9, 0.2)
+texture = ExtResource("2_gl6un")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plataforma3"]
+shape = SubResource("Plat96x24")
+
+[node name="Plataforma4" type="StaticBody2D" parent="."]
+position = Vector2(1500, -40)
+
+[node name="Sprite2D" type="Sprite2D" parent="Plataforma4"]
+modulate = Color(0.28, 0.38, 0.5, 1)
+scale = Vector2(1.8, 0.2)
+texture = ExtResource("2_gl6un")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plataforma4"]
+shape = SubResource("Plat192x24")
+
+[node name="SpikeTrap3" parent="." instance=ExtResource("8_spiketrap")]
+position = Vector2(860, 240)
+
+[node name="SpikeTrap4" parent="." instance=ExtResource("8_spiketrap")]
+position = Vector2(924, 240)
+
+[node name="TurretCamera2" parent="." instance=ExtResource("9_turretcam")]
+position = Vector2(1700, 360)
+rotation = 3.1415927
+
+[node name="Inimigo2" parent="." instance=ExtResource("6_7lihs")]
+position = Vector2(520, 60)
+
+[node name="Inimigo3" parent="." instance=ExtResource("6_7lihs")]
+position = Vector2(1180, 60)
 
 [node name="HudMenu" parent="." instance=ExtResource("7_hudmenu")]
 
