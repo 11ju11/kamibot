@@ -1,0 +1,54 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/CameraTorretaLogic.gd" id="1_torreta"]
+[ext_resource type="Texture2D" uid="uid://bxoc7tcw4fbfe" path="res://icon.svg" id="2_icon"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_agro"]
+radius = 320.0
+
+[node name="CameraTorreta" type="Node2D" groups=["Enemy"]]
+script = ExtResource("1_torreta")
+
+[node name="Base" type="Sprite2D" parent="."]
+modulate = Color(0.4, 0.4, 0.4, 1)
+scale = Vector2(0.08, 0.25)
+texture = ExtResource("2_icon")
+
+[node name="Cabeca" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Cabeca"]
+position = Vector2(12, 0)
+modulate = Color(0.8, 0.8, 0.8, 1)
+scale = Vector2(0.2, 0.12)
+texture = ExtResource("2_icon")
+
+[node name="SaidaTiro" type="Marker2D" parent="Cabeca"]
+position = Vector2(26, 0)
+
+[node name="ConeOfVision" type="Area2D" parent="Cabeca"]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Cabeca/ConeOfVision"]
+polygon = PackedVector2Array(0, 0, 240, -100, 300, 0, 240, 100)
+
+[node name="Polygon2D" type="Polygon2D" parent="Cabeca/ConeOfVision"]
+color = Color(1, 0.17254902, 0.45882353, 0.37254903)
+polygon = PackedVector2Array(0, 0, 240, -100, 300, 0, 240, 100)
+
+[node name="Olho" type="Marker2D" parent="."]
+position = Vector2(12, 0)
+
+[node name="AgroRange" type="Area2D" parent="."]
+collision_layer = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AgroRange"]
+shape = SubResource("CircleShape2D_agro")
+debug_color = Color(0.99215686, 0, 0.5137255, 0.08235294)
+
+[node name="AttackCooldown" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="area_exited" from="AgroRange" to="." method="_on_agro_range_area_exited"]

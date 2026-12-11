@@ -40,6 +40,8 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 
+	TempoSemControle = max(TempoSemControle - delta, 0.0)
+
 	# Gravity
 	if not is_on_floor():
 		if ((velocity.y > HeavyGravityApplySpeed) and not GraplingLogic.Attatched) or State == "JumpingAfterGrapple" or State == "LetGoOfGrapple":
@@ -89,7 +91,9 @@ func _physics_process(delta: float) -> void:
 
 	# Horizontal Movement
 	var direction := Input.get_axis("Left", "Right")
-	if not GraplingLogic.Attatched:
+	if TempoSemControle > 0:
+		pass # levou knockback, deixa o empurrao agir sem o input atrapalhar
+	elif not GraplingLogic.Attatched:
 		if direction:
 			if abs(velocity.x) <= HorizontalMaxSpeed:
 				velocity.x = move_toward(velocity.x, direction * HorizontalMaxSpeed, HorizontalAceleration)
@@ -128,6 +132,20 @@ func TomarDano() -> void:
 		return
 	DanosTomados += 1
 	print("tomei dano " + str(DanosTomados))
+
+
+# knockback (espinhos por enquanto). Trava o controle horizontal um pouquinho
+# senao o move_toward do andar mata o empurrao em 2 frames
+var TempoSemControle = 0.0
+const TempoKnockback = 0.25
+
+func Empurrar(forca: Vector2) -> void:
+	if Imortal:
+		return
+	velocity = forca
+	TempoSemControle = TempoKnockback
+	jump_coyote.stop()
+	State = "Jumping"
 
 
 func SetImortal(valor: bool) -> void:

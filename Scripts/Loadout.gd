@@ -33,7 +33,7 @@ const HABILIDADES = [
 		"nome": "INVISIBILIDADE",
 		"cor": "vermelho",
 		"pronta": true,
-		"desc": "Some por 3 segundos e os inimigos param de te ver (botão direito). Bala já atirada ainda acerta. Câmeras: em breve.",
+		"desc": "Some por 3 segundos e os inimigos param de te ver (botão direito). Bala já atirada ainda acerta. Vale pras câmeras também.",
 	},
 	{
 		"id": "morph",
