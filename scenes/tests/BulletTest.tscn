@@ -1,12 +1,26 @@
 [gd_scene format=3 uid="uid://pajnn35va7x3"]
 
-[ext_resource type="Texture2D" uid="uid://bxoc7tcw4fbfe" path="res://icon.svg" id="1_2nxiv"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/solid_block.png" id="1_2nxiv"]
 [ext_resource type="Script" uid="uid://d3yukeucherki" path="res://scripts/tests/TestBulletLogic.gd" id="2_8nhbd"]
+[ext_resource type="Shader" path="res://assets/shaders/sprite_hologram.gdshader" id="3_holo"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_holo"]
+shader = ExtResource("3_holo")
+shader_parameter/tint = Color(0.35, 0.95, 1, 1)
+shader_parameter/opacity = 0.9
+shader_parameter/edge_glow = 1.8
+shader_parameter/line_count = 80.0
+shader_parameter/line_strength = 0.35
+shader_parameter/scroll_speed = 0.8
+shader_parameter/flicker = 0.12
+shader_parameter/glitch = 0.2
+shader_parameter/glitch_shift = 0.02
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mn0vw"]
 radius = 64.0
 
 [node name="Node2D" type="Sprite2D" unique_id=1291529707]
+material = SubResource("ShaderMaterial_holo")
 scale = Vector2(0.14, 0.14)
 texture = ExtResource("1_2nxiv")
 script = ExtResource("2_8nhbd")

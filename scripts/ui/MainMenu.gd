@@ -82,7 +82,7 @@ func _open_controls() -> void:
 	column.add_child(title)
 
 	var body := Label.new()
-	body.text = "Mover ................ A / D\nPular ................ W / Espaco\nGancho ............... E / Botao esquerdo\nEscudo ............... Botao direito\nDash (se equipado) ... E / Botao esquerdo\nVoltar ao menu ....... Esc"
+	body.text = "Mover ................ A / D\nPular ................ W / Espaco\nGancho ............... E / Botao esquerdo\nEscudo ............... Botao direito (segurar)\nDash (se equipado) ... E / Botao esquerdo\nInvisibilidade ....... Q (segurar)\nMorph Ball ........... C (alternar)\nVoltar ao menu ....... Esc"
 	body.add_theme_font_size_override("font_size", 18)
 	body.add_theme_color_override("font_color", Color(0.82, 0.92, 1.0))
 	column.add_child(body)

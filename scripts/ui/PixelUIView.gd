@@ -34,13 +34,32 @@ func _exit_tree() -> void:
 	texture = null
 
 func _gui_input(event: InputEvent) -> void:
-	if ui_viewport == null or size.x <= 0.0 or size.y <= 0.0:
+	if not is_inside_tree() or not is_visible_in_tree():
 		return
+	var vp := ui_viewport
+	if vp == null or not is_instance_valid(vp) or not vp.is_inside_tree():
+		return
+	if size.x <= 0.0 or size.y <= 0.0:
+		return
+
 	if event is InputEventMouse:
-		var scaled: InputEventMouse = (event as InputEventMouse).duplicate() as InputEventMouse
+		var mouse := event as InputEventMouse
+		var scaled: InputEventMouse = mouse.duplicate() as InputEventMouse
 		scaled.position = Vector2(
-			event.position.x * float(UI_SIZE.x) / size.x,
-			event.position.y * float(UI_SIZE.y) / size.y)
-		ui_viewport.push_input(scaled)
-	else:
-		ui_viewport.push_input(event)
+			mouse.position.x * float(UI_SIZE.x) / size.x,
+			mouse.position.y * float(UI_SIZE.y) / size.y)
+		_push_to_viewport.call_deferred(scaled)
+		return
+
+	_push_to_viewport.call_deferred(event)
+
+
+func _push_to_viewport(event: InputEvent) -> void:
+	if not is_inside_tree() or not is_visible_in_tree():
+		return
+	var vp := ui_viewport
+	if vp == null or not is_instance_valid(vp) or not vp.is_inside_tree():
+		return
+	if vp.get_parent() == null:
+		return
+	vp.push_input(event)

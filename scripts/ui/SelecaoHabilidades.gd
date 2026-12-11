@@ -1,223 +1,216 @@
 extends Control
 
-# Tela de escolher a habilidade antes de entrar no jogo.
-# Cada caixa e uma cor (amarelo / vermelho / verde) e sai uma linha do robo ate ela.
-# Tem 1 slot por cor: escolher outra da mesma cor troca. Clicar de novo na mesma desequipa.
+# Tela de selecao de habilidades antes de entrar no jogo.
+# Cada caixa e uma cor (amarelo / vermelho / verde) com uma linha ate o robo.
+# Um slot por cor: clicar em outra da mesma cor troca; clicar na mesma desequipa.
 
-const CENA_JOGO = "res://scenes/gameplay/Game.tscn"
-const CENA_MENU = "res://scenes/ui/MainMenu.tscn"
+const GAME_SCENE := "res://scenes/gameplay/Game.tscn"
+const MENU_SCENE := "res://scenes/ui/MainMenu.tscn"
 
-const COR_ROBO = Color(0.35, 1.0, 0.5)
+const ROBOT_COLOR := Color(0.35, 1.0, 0.5)
+const BASE_HEIGHT := 648.0
 
-# altura "base" que usei pra desenhar o robo, o resto escala em cima disso
-const ALTURA_BASE = 648.0
-
-# de qual parte do robo sai a linha de cada caixa (coordenada do robo, sem escala)
-const PONTO_LINHA = {
-	"amarelo": Vector2(-66, -100),  # ombro esquerdo
-	"vermelho": Vector2(30, -150),  # cabeca
-	"verde": Vector2(22, 100),  # perna direita
+# Ponto de onde a linha sai do robo (coordenadas locais do desenho).
+const LINE_POINT := {
+	"amarelo": Vector2(-66, -100), # ombro esquerdo
+	"vermelho": Vector2(30, -150), # cabeca
+	"verde": Vector2(22, 100), # perna direita
 }
 
-@onready var desenho: Control = $Desenho
-@onready var caixas := {
+@onready var drawing: Control = $Desenho
+@onready var boxes := {
 	"amarelo": $CaixaAmarela,
 	"vermelho": $CaixaVermelha,
 	"verde": $CaixaVerde,
 }
-@onready var listas := {
+@onready var lists := {
 	"amarelo": %ListaAmarela,
 	"vermelho": %ListaVermelha,
 	"verde": %ListaVerde,
 }
-@onready var lista_slots: VBoxContainer = %ListaSlots
-@onready var label_descricao: Label = %LabelDescricao
-@onready var botao_jogar: Button = %BotaoJogar
-@onready var botao_voltar: Button = %BotaoVoltar
+@onready var slot_list: VBoxContainer = %ListaSlots
+@onready var description_label: Label = %LabelDescricao
+@onready var play_button: Button = %BotaoJogar
+@onready var back_button: Button = %BotaoVoltar
 
-var botoes := {}  # id da habilidade -> Button
-var labels_slot := {}  # cor -> Label do slot na caixa de info
+var buttons := {} # id da habilidade -> Button
+var slot_labels := {} # cor -> Label
 
 
 func _ready() -> void:
-	# o robo e as linhas sao desenhados no node Desenho (fica atras das caixas e na frente do fundo)
-	desenho.draw.connect(_desenhar)
-	resized.connect(desenho.queue_redraw)
-	for caixa in caixas.values():
-		caixa.item_rect_changed.connect(desenho.queue_redraw)
+	drawing.draw.connect(_draw_robot_ui)
+	resized.connect(drawing.queue_redraw)
+	for box in boxes.values():
+		box.item_rect_changed.connect(drawing.queue_redraw)
 
-	montar_listas()
-	montar_slots()
-	botao_jogar.pressed.connect(_on_jogar)
-	botao_voltar.pressed.connect(_on_voltar)
-	atualizar_tela()
+	_build_lists()
+	_build_slots()
+	play_button.pressed.connect(_on_play)
+	back_button.pressed.connect(_on_back)
+	_refresh()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
-		_on_voltar()
+		_on_back()
 
 
-func montar_listas() -> void:
-	for hab in Loadout.HABILIDADES:
-		var botao := Button.new()
-		botao.flat = true
-		botao.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		botao.add_theme_font_size_override("font_size", 18)
-		botao.add_theme_color_override("font_hover_color", Loadout.cor(hab.cor))
-		botao.add_theme_color_override("font_disabled_color", Color(1, 1, 1, 0.3))
+func _build_lists() -> void:
+	for ability in Loadout.ABILITIES:
+		var button := Button.new()
+		button.flat = true
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.add_theme_font_size_override("font_size", 18)
+		button.add_theme_color_override("font_hover_color", Loadout.get_color(ability.color))
+		button.add_theme_color_override("font_disabled_color", Color(1, 1, 1, 0.3))
+		button.disabled = not ability.ready
 
-		if not hab.pronta:
-			botao.disabled = true
+		button.pressed.connect(_on_ability_clicked.bind(ability.id))
+		button.mouse_entered.connect(_show_description.bind(ability))
+		button.focus_entered.connect(_show_description.bind(ability))
 
-		botao.pressed.connect(_on_habilidade_clicada.bind(hab.id))
-		botao.mouse_entered.connect(mostrar_descricao.bind(hab))
-		botao.focus_entered.connect(mostrar_descricao.bind(hab))
-
-		listas[hab.cor].add_child(botao)
-		botoes[hab.id] = botao
+		lists[ability.color].add_child(button)
+		buttons[ability.id] = button
 
 
-func montar_slots() -> void:
-	for nome_cor in Loadout.equipadas:
+func _build_slots() -> void:
+	for color_name in Loadout.equipped:
 		var label := Label.new()
 		label.add_theme_font_size_override("font_size", 18)
-		lista_slots.add_child(label)
-		labels_slot[nome_cor] = label
+		slot_list.add_child(label)
+		slot_labels[color_name] = label
 
 
-func atualizar_tela() -> void:
-	for hab in Loadout.HABILIDADES:
-		var botao: Button = botoes[hab.id]
-		var equipada: bool = Loadout.esta_equipada(hab.id)
+func _refresh() -> void:
+	for ability in Loadout.ABILITIES:
+		var button: Button = buttons[ability.id]
+		var equipped := Loadout.is_equipped(ability.id)
 
-		var texto: String = ("[x] " if equipada else "[ ] ") + hab.nome
-		if not hab.pronta:
-			texto += "  (em breve)"
-		botao.text = texto
+		var button_text: String = ("[x] " if equipped else "[ ] ") + str(ability.name)
+		if not ability.ready:
+			button_text += "  (em breve)"
+		button.text = button_text
 
-		if equipada:
-			botao.add_theme_color_override("font_color", Loadout.cor(hab.cor))
-			botao.add_theme_color_override("font_focus_color", Loadout.cor(hab.cor))
+		if equipped:
+			button.add_theme_color_override("font_color", Loadout.get_color(ability.color))
+			button.add_theme_color_override("font_focus_color", Loadout.get_color(ability.color))
 		else:
-			botao.add_theme_color_override("font_color", Color.WHITE)
-			botao.add_theme_color_override("font_focus_color", Color.WHITE)
+			button.add_theme_color_override("font_color", Color.WHITE)
+			button.add_theme_color_override("font_focus_color", Color.WHITE)
 
-	for nome_cor in labels_slot:
-		var label: Label = labels_slot[nome_cor]
-		var id: String = Loadout.equipadas[nome_cor]
+	for color_name in slot_labels:
+		var label: Label = slot_labels[color_name]
+		var id: String = Loadout.equipped[color_name]
 		if id == "":
 			label.text = "- vazio"
 			label.add_theme_color_override("font_color", Color(1, 1, 1, 0.35))
 		else:
-			label.text = "- " + Loadout.buscar(id).nome
-			label.add_theme_color_override("font_color", Loadout.cor(nome_cor))
+			label.text = "- " + Loadout.get_ability(id).name
+			label.add_theme_color_override("font_color", Loadout.get_color(color_name))
 
-	label_descricao.text = "Escolha até uma habilidade de cada cor."
-
-	# precisa de pelo menos uma equipada pra jogar
-	botao_jogar.disabled = not Loadout.tem_alguma_equipada()
-	desenho.queue_redraw()
+	description_label.text = ""
+	play_button.disabled = not Loadout.has_any_equipped()
+	drawing.queue_redraw()
 
 
-func mostrar_descricao(hab: Dictionary) -> void:
-	label_descricao.text = hab.desc
+func _show_description(ability: Dictionary) -> void:
+	description_label.text = str(ability.desc)
 
 
-func _on_habilidade_clicada(id: String) -> void:
-	Loadout.alternar(id)
-	atualizar_tela()
-	mostrar_descricao(Loadout.buscar(id))
+func _on_ability_clicked(id: String) -> void:
+	Loadout.toggle(id)
+	_refresh()
+	_show_description(Loadout.get_ability(id))
 
 
-func _on_jogar() -> void:
-	Loadout.veio_do_menu = true
-	get_tree().change_scene_to_file(CENA_JOGO)
+func _on_play() -> void:
+	Loadout.came_from_menu = true
+	get_tree().change_scene_to_file(GAME_SCENE)
 
 
-func _on_voltar() -> void:
-	get_tree().change_scene_to_file(CENA_MENU)
+func _on_back() -> void:
+	get_tree().change_scene_to_file(MENU_SCENE)
 
 
 # ---------------- desenho ----------------
 
-func _desenhar() -> void:
-	var escala := desenho.size.y / ALTURA_BASE
-	var centro := desenho.size * Vector2(0.5, 0.55)
+func _draw_robot_ui() -> void:
+	var scale_factor := drawing.size.y / BASE_HEIGHT
+	var center := drawing.size * Vector2(0.5, 0.55)
 
-	# linhas primeiro pra ficarem atras do robo
-	for nome_cor in caixas:
-		desenhar_linha(nome_cor, centro, escala)
-	desenhar_robo(centro, escala)
+	# desenha linhas primeiro para ficarem atras do robo
+	for color_name in boxes:
+		_draw_line_to_box(color_name, center, scale_factor)
+	_draw_robot(center, scale_factor)
 
 
-func desenhar_linha(nome_cor: String, centro: Vector2, escala: float) -> void:
-	var caixa: Control = caixas[nome_cor]
-	var r := caixa.get_rect()
-	var origem: Vector2 = centro + PONTO_LINHA[nome_cor] * escala
+func _draw_line_to_box(color_name: String, center: Vector2, scale_factor: float) -> void:
+	var box: Control = boxes[color_name]
+	var rect := box.get_rect()
+	var origin: Vector2 = center + LINE_POINT[color_name] * scale_factor
 
-	# a linha chega na lateral da caixa que ta virada pro robo, na altura do titulo
-	var caixa_na_esquerda := r.get_center().x < origem.x
-	var destino := Vector2(r.end.x if caixa_na_esquerda else r.position.x, r.position.y + 22 * escala)
-	var cotovelo := destino + Vector2(40 * escala if caixa_na_esquerda else -40 * escala, 0)
+	# linha chega no lado da caixa virado para o robo
+	var box_on_left := rect.get_center().x < origin.x
+	var destination_x: float = rect.end.x if box_on_left else rect.position.x
+	var destination := Vector2(destination_x, rect.position.y + 22.0 * scale_factor)
+	var elbow_offset: float = 40.0 * scale_factor if box_on_left else -40.0 * scale_factor
+	var elbow := destination + Vector2(elbow_offset, 0.0)
 
-	var cor := Loadout.cor(nome_cor)
-	var largura := 2.0
-	# a linha fica mais forte quando o slot dessa cor ta ocupado
-	if Loadout.equipadas[nome_cor] == "":
-		cor.a = 0.5
+	var line_color := Loadout.get_color(color_name)
+	var width := 2.0
+	if Loadout.equipped[color_name] == "":
+		line_color.a = 0.5
 	else:
-		largura = 3.0
+		width = 3.0
 
-	desenho.draw_polyline(PackedVector2Array([origem, cotovelo, destino]), cor, largura, true)
-	desenho.draw_circle(origem, 4 * escala, cor)
-	desenho.draw_rect(Rect2(destino - Vector2(4, 4) * escala, Vector2(8, 8) * escala), cor)
+	drawing.draw_polyline(PackedVector2Array([origin, elbow, destination]), line_color, width, true)
+	drawing.draw_circle(origin, 4.0 * scale_factor, line_color)
+	drawing.draw_rect(Rect2(destination - Vector2(4, 4) * scale_factor, Vector2(8, 8) * scale_factor), line_color)
 
 
-func desenhar_robo(centro: Vector2, escala: float) -> void:
-	# robo provisorio feito so de linha, depois troca pelo sprite de verdade
-	var pecas := [
-		[Vector2(-28, -172), Vector2(28, -172), Vector2(32, -128), Vector2(-32, -128)],  # cabeca
-		[Vector2(-8, -128), Vector2(8, -128), Vector2(8, -116), Vector2(-8, -116)],  # pescoco
-		[Vector2(-52, -116), Vector2(52, -116), Vector2(42, -24), Vector2(-42, -24)],  # tronco
-		[Vector2(-38, -24), Vector2(38, -24), Vector2(32, -4), Vector2(-32, -4)],  # quadril
+func _draw_robot(center: Vector2, scale_factor: float) -> void:
+	# robo placeholder desenhado com linhas (pode trocar por sprite depois)
+	var parts := [
+		[Vector2(-28, -172), Vector2(28, -172), Vector2(32, -128), Vector2(-32, -128)], # cabeca
+		[Vector2(-8, -128), Vector2(8, -128), Vector2(8, -116), Vector2(-8, -116)], # pescoco
+		[Vector2(-52, -116), Vector2(52, -116), Vector2(42, -24), Vector2(-42, -24)], # tronco
+		[Vector2(-38, -24), Vector2(38, -24), Vector2(32, -4), Vector2(-32, -4)], # quadril
 	]
-	# bracos e pernas: faz o lado esquerdo e espelha
-	var lado_esquerdo := [
-		[Vector2(-76, -112), Vector2(-54, -112), Vector2(-58, -60), Vector2(-76, -60)],  # braco
-		[Vector2(-78, -56), Vector2(-58, -56), Vector2(-62, -8), Vector2(-80, -8)],  # antebraco
-		[Vector2(-32, -2), Vector2(-8, -2), Vector2(-10, 62), Vector2(-32, 62)],  # coxa
-		[Vector2(-34, 66), Vector2(-10, 66), Vector2(-12, 132), Vector2(-34, 132)],  # canela
-		[Vector2(-42, 136), Vector2(-8, 136), Vector2(-8, 150), Vector2(-42, 150)],  # pe
+	var left_side := [
+		[Vector2(-76, -112), Vector2(-54, -112), Vector2(-58, -60), Vector2(-76, -60)], # braco
+		[Vector2(-78, -56), Vector2(-58, -56), Vector2(-62, -8), Vector2(-80, -8)], # antebraco
+		[Vector2(-32, -2), Vector2(-8, -2), Vector2(-10, 62), Vector2(-32, 62)], # coxa
+		[Vector2(-34, 66), Vector2(-10, 66), Vector2(-12, 132), Vector2(-34, 132)], # canela
+		[Vector2(-42, 136), Vector2(-8, 136), Vector2(-8, 150), Vector2(-42, 150)], # pe
 	]
-	for peca in lado_esquerdo:
-		pecas.append(peca)
-		var espelhada := []
-		for p in peca:
-			espelhada.append(Vector2(-p.x, p.y))
-		pecas.append(espelhada)
+	for part in left_side:
+		parts.append(part)
+		var mirrored := []
+		for point in part:
+			mirrored.append(Vector2(-point.x, point.y))
+		parts.append(mirrored)
 
-	for peca in pecas:
-		desenhar_peca(peca, centro, escala)
+	for part in parts:
+		_draw_part(part, center, scale_factor)
 
 	# visor
-	var visor := Rect2(centro + Vector2(-20, -160) * escala, Vector2(40, 14) * escala)
-	desenho.draw_rect(visor, Color(COR_ROBO, 0.75))
+	var visor := Rect2(center + Vector2(-20, -160) * scale_factor, Vector2(40, 14) * scale_factor)
+	drawing.draw_rect(visor, Color(ROBOT_COLOR, 0.75))
 	# antena
-	desenho.draw_line(centro + Vector2(0, -172) * escala, centro + Vector2(0, -188) * escala, COR_ROBO, 2.0)
-	desenho.draw_circle(centro + Vector2(0, -192) * escala, 5 * escala, COR_ROBO)
-	# nucleo no peito
-	desenho.draw_circle(centro + Vector2(0, -72) * escala, 13 * escala, Color(COR_ROBO, 0.25))
-	desenho.draw_arc(centro + Vector2(0, -72) * escala, 13 * escala, 0, TAU, 24, COR_ROBO, 2.0)
+	drawing.draw_line(center + Vector2(0, -172) * scale_factor, center + Vector2(0, -188) * scale_factor, ROBOT_COLOR, 2.0)
+	drawing.draw_circle(center + Vector2(0, -192) * scale_factor, 5.0 * scale_factor, ROBOT_COLOR)
+	# nucleo
+	drawing.draw_circle(center + Vector2(0, -72) * scale_factor, 13.0 * scale_factor, Color(ROBOT_COLOR, 0.25))
+	drawing.draw_arc(center + Vector2(0, -72) * scale_factor, 13.0 * scale_factor, 0.0, TAU, 24, ROBOT_COLOR, 2.0)
 	# maos
-	for lado in [-1, 1]:
-		desenho.draw_arc(centro + Vector2(70 * lado, 4) * escala, 8 * escala, 0, TAU, 16, COR_ROBO, 2.0)
+	for side in [-1, 1]:
+		drawing.draw_arc(center + Vector2(70 * side, 4) * scale_factor, 8.0 * scale_factor, 0.0, TAU, 16, ROBOT_COLOR, 2.0)
 
 
-func desenhar_peca(pontos: Array, centro: Vector2, escala: float) -> void:
+func _draw_part(points: Array, center: Vector2, scale_factor: float) -> void:
 	var pts := PackedVector2Array()
-	for p in pontos:
-		pts.append(centro + p * escala)
-	desenho.draw_colored_polygon(pts, Color(COR_ROBO, 0.12))
-	pts.append(pts[0])  # fecha o contorno
-	desenho.draw_polyline(pts, COR_ROBO, 2.0)
+	for point in points:
+		pts.append(center + point * scale_factor)
+	drawing.draw_colored_polygon(pts, Color(ROBOT_COLOR, 0.12))
+	pts.append(pts[0])
+	drawing.draw_polyline(pts, ROBOT_COLOR, 2.0)

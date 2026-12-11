@@ -1,60 +1,59 @@
 extends Node
 
-# Dash invencivel: vai na direcao do mouse quando aperta o botao esquerdo (mesma acao "Graple" do grapple).
-# Durante o dash o player fica imortal, quando acaba perde a imortalidade.
-# Ainda falta: stunar os inimigos que atravessar e a animacao.
+# Invincible dash: moves toward the mouse when the "Graple" action is pressed.
+# Player is immortal during dash and returns to normal when it ends.
 
 @onready var player: CharacterBody2D = get_parent()
 
-const VELOCIDADE = 900.0
-const DURACAO = 0.18  # segundos, da uns 160px de distancia
-const RECARGA = 0.35  # tempo minimo entre um dash e outro
-const VELOCIDADE_QUE_SOBRA = 0.35  # quanto da velocidade do dash continua depois que ele acaba
+const SPEED := 900.0
+const DURATION := 0.18 # seconds
+const COOLDOWN := 0.35 # minimum time between dashes
+const POST_DASH_VELOCITY_KEEP := 0.35 # how much dash velocity remains after dash ends
 
 var dashing := false
-var direcao := Vector2.ZERO
-var tempo_dash := 0.0
-var tempo_recarga := 0.0
-var tem_carga := true  # 1 dash por vez, recarrega quando encosta no chao
+var direction := Vector2.ZERO
+var dash_time_left := 0.0
+var cooldown_time_left := 0.0
+var has_charge := true # one dash charge, restored on floor
 
 
 func _physics_process(delta: float) -> void:
-	tempo_recarga = max(tempo_recarga - delta, 0.0)
+	cooldown_time_left = maxf(cooldown_time_left - delta, 0.0)
 
 	if dashing:
-		tempo_dash -= delta
-		if tempo_dash <= 0:
-			terminar_dash()
+		dash_time_left -= delta
+		if dash_time_left <= 0.0:
+			_end_dash()
 		return
 
 	if player.is_on_floor():
-		tem_carga = true
+		has_charge = true
 
-	if Loadout.pode_usar("dash") and Input.is_action_just_pressed("Graple"):
-		comecar_dash()
+	if Loadout.can_use("dash") and Input.is_action_just_pressed("Graple"):
+		_start_dash()
 
 
-func comecar_dash() -> void:
-	if tempo_recarga > 0 or not tem_carga:
+func _start_dash() -> void:
+	if cooldown_time_left > 0.0 or not has_charge:
 		return
 
-	direcao = player.global_position.direction_to(player.get_global_mouse_position())
-	if direcao == Vector2.ZERO:
-		direcao = Vector2.RIGHT  # mouse em cima do player, vai pra direita mesmo
+	direction = player.global_position.direction_to(player.get_global_mouse_position())
+	if direction == Vector2.ZERO:
+		direction = Vector2.RIGHT
 
 	dashing = true
-	tem_carga = false
-	tempo_dash = DURACAO
-	player.SetImortal(true)
+	has_charge = false
+	dash_time_left = DURATION
+	player.set_immortal(true)
 
 
-func terminar_dash() -> void:
+func _end_dash() -> void:
 	dashing = false
-	tempo_recarga = RECARGA
-	player.velocity *= VELOCIDADE_QUE_SOBRA
-	player.SetImortal(false)
+	cooldown_time_left = COOLDOWN
+	player.velocity *= POST_DASH_VELOCITY_KEEP
+	player.set_immortal(false)
 
 
-# chamado pelo player todo frame enquanto ta no dash
-func velocidade_dash() -> Vector2:
-	return direcao * VELOCIDADE
+# Called by the player each frame while dashing.
+func get_dash_velocity() -> Vector2:
+	return direction * SPEED

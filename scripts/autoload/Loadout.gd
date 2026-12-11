@@ -1,110 +1,109 @@
 extends Node
 
 # Autoload que guarda as habilidades escolhidas na tela de selecao.
-# Sao 3 slots, um de cada cor (amarelo, vermelho, verde).
-# So entra habilidade da mesma cor do slot, entao nunca tem duas da mesma cor equipadas.
+# 3 slots, um por cor (amarelo, vermelho, verde).
+# So entra habilidade da mesma cor do slot.
 
-# lista de todas as habilidades do jogo
-# "pronta" = ja tem codigo funcionando, as que nao tem aparecem como "em breve"
-const HABILIDADES = [
+# Lista de todas as habilidades do jogo.
+# "ready" = ja implementada. As nao prontas aparecem como "em breve" na UI.
+const ABILITIES := [
 	{
 		"id": "grapple",
-		"nome": "GRAPPLING HOOK",
-		"cor": "amarelo",
-		"pronta": true,
-		"desc": "Se pendura pelo cenário e puxa inimigos. Mira com o mouse e segura E ou o botão esquerdo.",
+		"name": "GANCHO",
+		"color": "amarelo",
+		"ready": true,
+		"desc": "Se pendura pelo cenario e puxa o jogador. Mira com o mouse e segura E ou botao esquerdo.",
 	},
 	{
 		"id": "dash",
-		"nome": "DASH IMORTAL",
-		"cor": "amarelo",
-		"pronta": true,
-		"desc": "Dash invencível na direção do mouse (botão esquerdo ou E). Atordoar os inimigos que você atravessar: em breve.",
+		"name": "DASH INVENCIVEL",
+		"color": "amarelo",
+		"ready": true,
+		"desc": "Dash invencivel na direcao do mouse (botao esquerdo ou E). Atordoa inimigos atravessados.",
 	},
 	{
 		"id": "escudo",
-		"nome": "ESCUDO",
-		"cor": "vermelho",
-		"pronta": true,
-		"desc": "Bloqueia projéteis e armadilhas (lazer etc). Segue o mouse, segura o botão direito.",
+		"name": "ESCUDO",
+		"color": "vermelho",
+		"ready": true,
+		"desc": "Bloqueia projeteis e armadilhas (ex.: lasers/espinhos na frente). Segue o mouse. Segure botao direito. Consome energia enquanto ativo.",
 	},
 	{
 		"id": "invisibilidade",
-		"nome": "INVISIBILIDADE",
-		"cor": "vermelho",
-		"pronta": false,
-		"desc": "Passa despercebido por câmeras e inimigos enquanto durar.",
+		"name": "INVISIBILIDADE",
+		"color": "vermelho",
+		"ready": true,
+		"desc": "Fica invisivel e passa despercebido por cameras e inimigos. Segure Q. Consome energia enquanto ativo. Bala ja disparada ainda acerta.",
 	},
 	{
 		"id": "morph",
-		"nome": "MORPH BALL",
-		"cor": "verde",
-		"pronta": false,
-		"desc": "Vira uma bola pra passar em lugares apertados, mas anda mais devagar.",
+		"name": "MORPH BALL",
+		"color": "verde",
+		"ready": true,
+		"desc": "Vira uma bolinha para passar em lugares apertados. Anda mais devagar nesse modo. Aperte C para alternar.",
 	},
 ]
 
-const CORES = {
+const COLORS := {
 	"amarelo": Color(1.0, 0.78, 0.15),
 	"vermelho": Color(1.0, 0.32, 0.26),
 	"verde": Color(0.35, 0.92, 0.4),
 }
 
-# um slot por cor: cor -> id da habilidade ("" = slot vazio)
-var equipadas := {
+# um slot por cor: cor -> id da habilidade ("" = vazio)
+var equipped := {
 	"amarelo": "",
 	"vermelho": "",
 	"verde": "",
 }
 
-# fica true quando o jogo e iniciado pela tela de selecao.
-# se rodar a cena Game direto no editor (F6) continua false e usa o EQUIPADAS_TESTE
-var veio_do_menu := false
+# true quando o jogo foi iniciado pela tela de selecao.
+# ao rodar Game.tscn direto (F6) fica false e usa TEST_LOADOUT.
+var came_from_menu := false
 
-# o que fica equipado quando roda o Game direto pelo F6.
-# o grapple e o dash usam o mesmo botao, entao so da pra testar um de cada vez:
-# troca "grapple" por "dash" aqui pra testar o dash
-const EQUIPADAS_TESTE = {
+# loadout usado quando roda Game.tscn direto no F6.
+# grapple e dash usam o mesmo botao, entao teste um por vez.
+const TEST_LOADOUT := {
 	"amarelo": "grapple",
 	"vermelho": "escudo",
-	"verde": "",
+	"verde": "morph",
 }
 
 
-func pode_usar(id: String) -> bool:
-	if not veio_do_menu:
-		return EQUIPADAS_TESTE.values().has(id)
-	return esta_equipada(id)
+func can_use(id: String) -> bool:
+	if not came_from_menu:
+		return TEST_LOADOUT.values().has(id)
+	return is_equipped(id)
 
 
-func esta_equipada(id: String) -> bool:
-	return id != "" and equipadas.values().has(id)
+func is_equipped(id: String) -> bool:
+	return id != "" and equipped.values().has(id)
 
 
-# equipa no slot da cor dela. se ja tava equipada, desequipa
-func alternar(id: String) -> void:
-	var hab := buscar(id)
-	if hab.is_empty():
+# equipa no slot da cor dela. se ja estava equipada, desequipa.
+func toggle(id: String) -> void:
+	var ability := get_ability(id)
+	if ability.is_empty():
 		return
-	if equipadas[hab.cor] == id:
-		equipadas[hab.cor] = ""
+	if equipped[ability.color] == id:
+		equipped[ability.color] = ""
 	else:
-		equipadas[hab.cor] = id  # troca a que tava antes nessa cor
+		equipped[ability.color] = id # troca a habilidade da mesma cor
 
 
-func tem_alguma_equipada() -> bool:
-	for id in equipadas.values():
+func has_any_equipped() -> bool:
+	for id in equipped.values():
 		if id != "":
 			return true
 	return false
 
 
-func cor(nome_cor: String) -> Color:
-	return CORES.get(nome_cor, Color.WHITE)
+func get_color(color_name: String) -> Color:
+	return COLORS.get(color_name, Color.WHITE)
 
 
-func buscar(id: String) -> Dictionary:
-	for hab in HABILIDADES:
-		if hab.id == id:
-			return hab
+func get_ability(id: String) -> Dictionary:
+	for ability in ABILITIES:
+		if ability.id == id:
+			return ability
 	return {}

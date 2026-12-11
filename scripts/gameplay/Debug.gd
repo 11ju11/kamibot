@@ -1,22 +1,22 @@
 extends Node2D
+
 @onready var player: CharacterBody2D = $Player
 
-const BulletScene = preload("uid://pajnn35va7x3")
-var rng = RandomNumberGenerator.new()
-# Called when the node enters the scene tree for the first time.
+const BULLET_SCENE := preload("uid://pajnn35va7x3")
+var rng := RandomNumberGenerator.new()
+
+
 func _ready() -> void:
-	pass # Replace with function body.
+	pass
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("DebugAction1"):
-		var instance = BulletScene.instantiate() #instantiates the buççet scene
-		
-		var RandomAngle = rng.randf_range(0,TAU) #spawns the buller 300 units away from the player at a random angle
-		instance.position = player.global_position + (Vector2(300,300) * Vector2(cos(RandomAngle),sin(RandomAngle))) 
-		
-		var AngleToPlayer = instance.get_angle_to(player.get_global_position()) #Adds a speed of 1 to the bullet in the direction of the player
-		instance.Velocity = Vector2(cos(AngleToPlayer),sin(AngleToPlayer)) * Vector2(1,1)
-		
-		add_child(instance)
+		var bullet = BULLET_SCENE.instantiate()
+		var random_angle: float = rng.randf_range(0.0, TAU)
+		bullet.position = player.global_position + (Vector2(300, 300) * Vector2(cos(random_angle), sin(random_angle)))
+
+		var angle_to_player: float = bullet.get_angle_to(player.global_position)
+		bullet.velocity = Vector2(cos(angle_to_player), sin(angle_to_player))
+
+		add_child(bullet)

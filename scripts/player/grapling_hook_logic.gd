@@ -1,88 +1,69 @@
 extends Node2D
 
 @onready var player: CharacterBody2D = $".."
+@onready var ray_cast: RayCast2D = $GraplingRayCast
+@onready var rope: Line2D = $Rope
 
-@onready var RayCast: RayCast2D = $GraplingRayCast
-@onready var Rope: Line2D = $Rope
+var attached := false
 
-var Attatched = false 
-
-@export var RestLenght = 40 #tamanho da cordad 
-@export var Stiffness = 30   # o K na equação da mola 
-@export var Damping = 2
-var ForceModifier = Vector2(0.9,1.1)
+@export var rest_length := 40.0
+@export var stiffness := 30.0
+@export var damping := 2.0
+var force_modifier := Vector2(0.9, 1.1)
 var target: Vector2
 
 
 func _ready() -> void:
-	# esconde a linha de mira se o jogador nao escolheu o grapple
-	$GraplingRayCast/Line2D.visible = Loadout.pode_usar("grapple")
-
+	# hide aim line when grapple is not equipped
+	$GraplingRayCast/Line2D.visible = Loadout.can_use("grapple")
 
 
 func _physics_process(delta: float) -> void:
-	#print("Attatched:" +  str(Attatched))
-	RayCast.look_at(get_global_mouse_position())
-	
-	# so funciona se o grapple estiver equipado no slot (ver Loadout.gd)
-	if Loadout.pode_usar("grapple"):
+	ray_cast.look_at(get_global_mouse_position())
+
+	# only works when grapple is equipped (see Loadout.gd)
+	if Loadout.can_use("grapple"):
 		if Input.is_action_just_pressed("Graple"):
-			Attach()
+			attach()
 		if Input.is_action_just_released("Graple"):
-			Detatch()
-	
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-	if Attatched:
-		Grapple_Logic(delta)
-		Update_Rope()
+			detach()
+
+	if attached:
+		_apply_grapple_force(delta)
+		_update_rope()
 
 
+func attach() -> void:
+	if ray_cast.is_colliding():
+		target = ray_cast.get_collision_point()
+		rest_length = player.global_position.distance_to(target) / 2.0
+		attached = true
+		rope.show()
 
 
-
-func Attach(): 
-	if RayCast.is_colliding():
-		target = RayCast.get_collision_point()
-		RestLenght = player.global_position.distance_to(target) /2
-		Attatched = true 
-		Rope.show()
-func Detatch():
-	Attatched = false 
-	Rope.hide()
+func detach() -> void:
+	attached = false
+	rope.hide()
 	player.State = "LetGoOfGrapple"
-	player.ApplyGravityPenaltyAfterGrapple()
-
-func Grapple_Logic(delta):
-	var TargetDirection = player.global_position.direction_to(target)
-	var TargetDistance = player.global_position.distance_to(target)
-	
-	var Displacement = TargetDistance - RestLenght # o X na equação da mola 
-
-	var Force = Vector2.ZERO
-	if Displacement > 0 :
-	
-		var SpringForceMagnitude = Stiffness * Displacement # Força a ser aplicada no player 
-		var SpringForce = TargetDirection * SpringForceMagnitude #
-		
-		var VelocityDot = player.velocity.dot(TargetDirection) #multiplicação de vetores.  #Aponta a velocidade do player para a direção do target
-		var damping = -Damping * VelocityDot * TargetDirection # Vai diminuiindo a velocidade do player para normalizar sua posição em relação ao ponto com o tempo
-		Force =  (SpringForce + damping) * ForceModifier
-		
-		#print("TargetDirection:" +  str(TargetDirection))
-		#print("TargetDistance:" +  str(TargetDistance))
-		#print("Displacement:" +  str(Displacement))
-		#print("SpringForceMagnitude:" +  str(SpringForceMagnitude))
-		#print("SpringForce:" +  str(SpringForce))
-		#print("VelocityDot:" +  str(VelocityDot))
-		#print("Force:" +  str(Force))
-		#print("PlayerVelocity:" +  str(player.velocity))
-		
-		
-		
-		#print("\n")
-		player.velocity += Force * delta
+	player.apply_gravity_penalty_after_grapple()
 
 
-	
-func Update_Rope(): 
-	Rope.set_point_position(1, to_local(target))
+func _apply_grapple_force(delta: float) -> void:
+	var target_direction := player.global_position.direction_to(target)
+	var target_distance := player.global_position.distance_to(target)
+
+	var displacement := target_distance - rest_length
+
+	if displacement > 0.0:
+		var spring_force_magnitude := stiffness * displacement
+		var spring_force := target_direction * spring_force_magnitude
+
+		var velocity_dot := player.velocity.dot(target_direction)
+		var damping_force := -damping * velocity_dot * target_direction
+		var force: Vector2 = (spring_force + damping_force) * force_modifier
+
+		player.velocity += force * delta
+
+
+func _update_rope() -> void:
+	rope.set_point_position(1, to_local(target))

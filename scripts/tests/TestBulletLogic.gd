@@ -1,21 +1,20 @@
 extends Sprite2D
-var Velocity = Vector2.ZERO
-@onready var DespawnTimer: Timer = $DespawnTimer
 
-# Called when the node enters the scene tree for the first time.
+var velocity := Vector2.ZERO
+@onready var despawn_timer: Timer = $DespawnTimer
+
+
 func _ready() -> void:
-	DespawnTimer.start()
+	despawn_timer.start()
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
+	position += velocity
 
-	position += Velocity
-	
-	if DespawnTimer.is_stopped():
+	if despawn_timer.is_stopped():
 		queue_free()
 
+
 func _on_area_2d_area_entered(area: Area2D) -> void:
-	
 	if area.is_in_group("Player") or area.is_in_group("Shield"):
 		queue_free()
