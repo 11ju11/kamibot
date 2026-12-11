@@ -14,8 +14,8 @@ var target: Vector2
 
 
 func _ready() -> void:
-	# hide aim line when grapple is not equipped
-	$GraplingRayCast/Line2D.visible = Loadout.can_use("grapple")
+	# keep aim line hidden (requested)
+	$GraplingRayCast/Line2D.visible = false
 
 
 func _physics_process(delta: float) -> void:

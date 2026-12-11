@@ -65,6 +65,7 @@ collide_with_areas = true
 collide_with_bodies = false
 
 [node name="Line2D" type="Line2D" parent="GraplingHookLogic/GraplingRayCast" unique_id=371527593]
+visible = false
 points = PackedVector2Array(300, 0, 0, 0)
 width = 2.485
 default_color = Color(0, 0, 1, 0.05490196)
