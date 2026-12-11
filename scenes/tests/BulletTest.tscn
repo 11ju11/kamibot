@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://pajnn35va7x3"]
 
-[ext_resource type="Texture2D" path="res://assets/tilesets/solid_block.png" id="1_2nxiv"]
+[ext_resource type="Texture2D" uid="uid://dkvghops3pn5c" path="res://assets/tilesets/solid_block.png" id="1_2nxiv"]
 [ext_resource type="Script" uid="uid://d3yukeucherki" path="res://scripts/tests/TestBulletLogic.gd" id="2_8nhbd"]
-[ext_resource type="Shader" path="res://assets/shaders/sprite_hologram.gdshader" id="3_holo"]
+[ext_resource type="Shader" uid="uid://c2q0xsyte4ghc" path="res://assets/shaders/sprite_hologram.gdshader" id="3_holo"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_holo"]
 shader = ExtResource("3_holo")
@@ -21,7 +21,7 @@ radius = 64.0
 
 [node name="Node2D" type="Sprite2D" unique_id=1291529707]
 material = SubResource("ShaderMaterial_holo")
-scale = Vector2(0.14, 0.14)
+scale = Vector2(0.035, 0.035)
 texture = ExtResource("1_2nxiv")
 script = ExtResource("2_8nhbd")
 
