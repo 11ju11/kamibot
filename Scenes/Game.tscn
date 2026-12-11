@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://rhrtq42nhi2q" path="res://tileset.png" id="4_b2bpf"]
 [ext_resource type="PackedScene" uid="uid://dg4hx5m3oviay" path="res://Scenes/inimigo.tscn" id="6_7lihs"]
 [ext_resource type="PackedScene" uid="uid://dxi44nkmafqui" path="res://Scenes/HudMenu.tscn" id="7_hudmenu"]
+[ext_resource type="PackedScene" path="res://Scenes/Espinhos.tscn" id="8_espinhos"]
+[ext_resource type="PackedScene" path="res://Scenes/CameraTorreta.tscn" id="9_torreta"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fgofq"]
 texture = ExtResource("4_b2bpf")
@@ -1027,5 +1029,15 @@ position = Vector2(1261, -110)
 
 [node name="Sprite2D13" parent="." unique_id=2063794734 instance=ExtResource("3_j5yw3")]
 position = Vector2(2032, -66)
+
+[node name="Espinhos" parent="." instance=ExtResource("8_espinhos")]
+position = Vector2(1300, 240)
+
+[node name="Espinhos2" parent="." instance=ExtResource("8_espinhos")]
+position = Vector2(1364, 240)
+
+[node name="CameraTorreta" parent="." instance=ExtResource("9_torreta")]
+position = Vector2(600, 380)
+rotation = 3.1415927
 
 [node name="HudMenu" parent="." instance=ExtResource("7_hudmenu")]

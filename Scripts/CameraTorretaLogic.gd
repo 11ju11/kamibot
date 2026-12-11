@@ -68,7 +68,7 @@ func AcharPlayer(area):
 	Player = area
 	State = "Attacking"
 	VisualConeOfvision.hide()
-	AgroRange.monitoring = true
+	AgroRange.set_deferred("monitoring", true)
 	AttackCooldown.start(TempoAntesDoPrimeiroTiro)
 
 
@@ -76,7 +76,8 @@ func PerderPlayer():
 	State = "Searching"
 	Player = null
 	VisualConeOfvision.show()
-	AgroRange.monitoring = false
+	# deferred porque isso pode rodar dentro do sinal do AgroRange, ai o godot nao deixa mudar direto
+	AgroRange.set_deferred("monitoring", false)
 	AttackCooldown.stop()
 	# volta a varrer de onde parou, sem dar pulo
 	Cabeca.rotation_degrees = clamp(Cabeca.rotation_degrees, -AnguloVarredura, AnguloVarredura)
