@@ -41,7 +41,16 @@ var was_on_floor := false
 
 # knockback (e.g. spikes). briefly disables horizontal input so the push is not cancelled.
 var knockback_time_left := 0.0
-const KNOCKBACK_DURATION := 0.25
+var knockback_dir := 0.0
+var _knockback_keep_dir_left := 0.0
+const KNOCKBACK_MIN_TIME := 0.15 # tempo minimo antes do chao cancelar o empurrao
+const KNOCKBACK_MAX_TIME := 0.6
+const KNOCKBACK_KEEP_DIR_TIME := 0.3 # janela pra manter o lado do empurrao entre espinhos vizinhos
+
+# invencibilidade depois de tomar dano, o player fica piscando
+var invencivel_time_left := 0.0
+const INVENCIVEL_TEMPO := 1.0
+const INVENCIVEL_PISCA := 0.08
 
 const HORIZONTAL_MAX_SPEED := 300.0
 const HORIZONTAL_ACCELERATION := 40.0
@@ -70,6 +79,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	invencivel_time_left = maxf(invencivel_time_left - delta, 0.0)
 	_update_abilities(delta)
 
 	# during dash ignore gravity and input, just move in dash direction
@@ -79,7 +89,13 @@ func _physics_process(delta: float) -> void:
 		_update_animation()
 		return
 
-	knockback_time_left = maxf(knockback_time_left - delta, 0.0)
+	_knockback_keep_dir_left = maxf(_knockback_keep_dir_left - delta, 0.0)
+	if knockback_time_left > 0.0:
+		knockback_time_left = maxf(knockback_time_left - delta, 0.0)
+		_knockback_keep_dir_left = KNOCKBACK_KEEP_DIR_TIME
+		# o empurrao so acaba quando cai no chao, antes acabava no ar e a desaceleracao matava o x
+		if is_on_floor() and KNOCKBACK_MAX_TIME - knockback_time_left >= KNOCKBACK_MIN_TIME:
+			knockback_time_left = 0.0
 
 	# Gravity
 	if not is_on_floor():
@@ -102,7 +118,8 @@ func _physics_process(delta: float) -> void:
 		else:
 			jump_buffer.start(JUMP_BUFFER_TIME)
 			State = "Jumping"
-	elif Input.is_action_just_released("Jump") and not is_on_floor() and velocity.y < 0.0:
+	elif Input.is_action_just_released("Jump") and not is_on_floor() and velocity.y < 0.0 and knockback_time_left <= 0.0:
+		# soltar o pulo nao corta o empurrao do espinho, senao quem fica apertando pulo cai de volta
 		velocity.y /= 3.0
 
 	if is_on_floor():
@@ -128,7 +145,10 @@ func _physics_process(delta: float) -> void:
 	var max_speed := HORIZONTAL_MAX_SPEED * speed_mult
 	var accel := HORIZONTAL_ACCELERATION * speed_mult
 	if knockback_time_left > 0.0:
-		pass # keep knockback impulse; don't let walk input cancel it immediately
+		# no comeco do empurrao ignora o input, depois deixa controlar no ar (sem frear sozinho)
+		# senao nao da pra sair de um buraco cheio de espinho
+		if KNOCKBACK_MAX_TIME - knockback_time_left >= KNOCKBACK_MIN_TIME and direction:
+			velocity.x = move_toward(velocity.x, direction * max_speed, accel)
 	elif not grapple_logic.attached:
 		if direction:
 			if absf(velocity.x) <= max_speed:
@@ -140,6 +160,9 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x += direction * GRAPPLE_HORIZONTAL_ACCELERATION * delta
 	move_and_slide()
+	# bateu na parede durante o empurrao: o proximo empurrao vai pro outro lado, senao fica pulando contra a parede
+	if knockback_time_left > 0.0 and is_on_wall():
+		knockback_dir = signf(get_wall_normal().x)
 	_update_animation()
 
 
@@ -345,6 +368,8 @@ func _update_ability_visuals() -> void:
 		modulate.a = 1.0
 
 	anim.modulate = Color.WHITE
+	if invencivel_time_left > 0.0 and int(invencivel_time_left / INVENCIVEL_PISCA) % 2 == 0:
+		anim.modulate.a = 0.3
 
 
 # ---- damage / knockback ----
@@ -353,23 +378,42 @@ func _update_ability_visuals() -> void:
 var damage_taken_count := 0
 
 func take_damage() -> void:
-	if is_immortal:
+	if not pode_tomar_dano():
 		return
 	damage_taken_count += 1
+	invencivel_time_left = INVENCIVEL_TEMPO
 	print("took damage " + str(damage_taken_count))
 
 
 func apply_knockback(force: Vector2) -> void:
 	if is_immortal:
 		return
-	velocity = force
-	knockback_time_left = KNOCKBACK_DURATION
+	# se acabou de ser empurrado mantem o mesmo lado, senao dois espinhos colados
+	# ficam jogando o player de um pro outro e ele nunca sai
+	if knockback_dir != 0.0 and _knockback_keep_dir_left > 0.0:
+		force.x = absf(force.x) * knockback_dir
+	knockback_dir = signf(force.x)
+	_knockback_keep_dir_left = KNOCKBACK_KEEP_DIR_TIME
+	velocity.x = force.x
+	velocity.y = minf(velocity.y, force.y) # nao corta o pulo se ele pulou bem em cima do espinho
+	knockback_time_left = KNOCKBACK_MAX_TIME
 	jump_coyote.stop()
 	State = "Jumping"
 
 
+func pode_tomar_dano() -> bool:
+	return not is_immortal and invencivel_time_left <= 0.0
+
+
+func is_in_knockback() -> bool:
+	return knockback_time_left > 0.0
+
+
 func set_immortal(value: bool) -> void:
 	is_immortal = value
+	# dash cancela o empurrao, senao sobra empurrao travando o input quando o dash acaba
+	if is_immortal:
+		knockback_time_left = 0.0
 	_update_ability_visuals()
 
 	# if dash ended while overlapping a hazard, take damage immediately
