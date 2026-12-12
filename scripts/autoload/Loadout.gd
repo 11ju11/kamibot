@@ -70,7 +70,22 @@ const TEST_LOADOUT := {
 }
 
 
+# --- tutorial ---
+# so fica true enquanto a cena do tutorial estiver aberta (Tutorial.gd liga e desliga).
+# no jogo normal isso nunca muda, entao o loadout escolhido continua valendo.
+var tutorial_mode := false
+
+# gancho e dash usam o mesmo botao, entao no tutorial cada area libera so um deles.
+# "" = nenhum dos dois, "grapple" ou "dash"
+var tutorial_yellow := ""
+
+
 func can_use(id: String) -> bool:
+	if tutorial_mode:
+		# no tutorial tudo fica liberado, menos o amarelo que depende da area
+		if id == "grapple" or id == "dash":
+			return tutorial_yellow == id
+		return get_ability(id).size() > 0
 	if not came_from_menu:
 		return TEST_LOADOUT.values().has(id)
 	return is_equipped(id)

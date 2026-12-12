@@ -125,6 +125,7 @@ func _on_ability_clicked(id: String) -> void:
 
 func _on_play() -> void:
 	Loadout.came_from_menu = true
+	Loadout.tutorial_mode = false
 	get_tree().change_scene_to_file(GAME_SCENE)
 
 

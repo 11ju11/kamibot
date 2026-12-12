@@ -5,9 +5,11 @@ extends Control
 # "Continuar" fica desabilitado porque ainda nao existe sistema de save.
 
 const CENA_SELECAO = "res://scenes/ui/SelecaoHabilidades.tscn"
+const CENA_TUTORIAL = "res://scenes/gameplay/Tutorial.tscn"
 
 @onready var ui_viewport: SubViewport = $PixelView/UIViewport
 @onready var new_game: Button = $PixelView/UIViewport/UI/NewGameButton
+@onready var tutorial: Button = $PixelView/UIViewport/UI/TutorialButton
 @onready var continue_game: Button = $PixelView/UIViewport/UI/ContinueButton
 @onready var controls: Button = $PixelView/UIViewport/UI/ControlsButton
 @onready var quit: Button = $PixelView/UIViewport/UI/QuitButton
@@ -17,9 +19,14 @@ var _controls_overlay: Control = null
 
 
 func _ready() -> void:
-	_buttons = [new_game, continue_game, controls, quit]
+	# garantia: voltou pro menu, o modo tutorial nao pode vazar pro jogo normal
+	Loadout.tutorial_mode = false
+	Loadout.tutorial_yellow = ""
+
+	_buttons = [new_game, tutorial, continue_game, controls, quit]
 
 	new_game.pressed.connect(_new_game)
+	tutorial.pressed.connect(_open_tutorial)
 	continue_game.pressed.connect(_continue_game)
 	controls.pressed.connect(_open_controls)
 	quit.pressed.connect(get_tree().quit)
@@ -33,6 +40,10 @@ func _ready() -> void:
 
 func _new_game() -> void:
 	get_tree().change_scene_to_file(CENA_SELECAO)
+
+
+func _open_tutorial() -> void:
+	get_tree().change_scene_to_file(CENA_TUTORIAL)
 
 
 func _continue_game() -> void:
