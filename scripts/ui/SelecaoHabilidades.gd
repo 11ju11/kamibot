@@ -12,9 +12,9 @@ const BASE_HEIGHT := 648.0
 
 # Ponto de onde a linha chega no robo (offset local a partir do centro do sprite).
 const LINE_POINT := {
-	"amarelo": Vector2(-42, -40), # ombro esquerdo
-	"vermelho": Vector2(10, -70), # cabeca
-	"verde": Vector2(18, 55), # perna direita
+	"amarelo": Vector2(-34, -28), # ombro/lado esquerdo
+	"vermelho": Vector2(2, -72), # cabeca/topo
+	"verde": Vector2(18, 46), # perna/lado direito
 }
 
 @onready var drawing: Control = $Desenho
@@ -187,29 +187,48 @@ func _draw_line_to_box(color_name: String, center: Vector2, scale_factor: float)
 	# linha sai do lado da caixa virado para o robo e vai ate o sprite
 	var box_on_left: bool = rect.get_center().x < target.x
 	var start_x: float = rect.end.x if box_on_left else rect.position.x
-	var start := Vector2(start_x, rect.position.y + 22.0 * scale_factor)
-	var elbow_offset: float = 40.0 * scale_factor if box_on_left else -40.0 * scale_factor
-	var elbow := start + Vector2(elbow_offset, 0.0)
+	var start_y: float = rect.position.y + 28.0 * scale_factor
+	var start := Vector2(start_x, start_y)
+
+	# cotovelo mais suave e levemente inclinado para apontar melhor para o alvo
+	var elbow_offset: float = 52.0 * scale_factor if box_on_left else -52.0 * scale_factor
+	var elbow := Vector2(start.x + elbow_offset, lerpf(start.y, target.y, 0.25))
 
 	var line_color: Color = Loadout.get_color(color_name)
-	var width: float = 2.0
-	var alpha: float = 0.55
+	var width: float = 2.5
+	var alpha: float = 0.7
 	if str(Loadout.equipped.get(color_name, "")) != "":
 		alpha = 1.0
-		width = 3.0
+		width = 3.5
 	line_color.a = alpha
 
-	var points := PackedVector2Array([start, elbow, target])
+	var dir: Vector2 = (target - elbow).normalized()
+	if dir.length() < 0.001:
+		dir = Vector2.RIGHT if box_on_left else Vector2.LEFT
+
+	# termina um pouco antes do alvo para a ponta da seta ficar no ponto certo
+	var tip: Vector2 = target
+	var line_end: Vector2 = tip - dir * (10.0 * scale_factor)
+	var points := PackedVector2Array([start, elbow, line_end])
 	drawing.draw_polyline(points, line_color, width, true)
 	drawing.draw_circle(start, 4.0 * scale_factor, line_color)
-	_draw_arrow_head(target, (target - elbow).normalized(), line_color, scale_factor)
+	drawing.draw_circle(start, 2.0 * scale_factor, Color(line_color.r, line_color.g, line_color.b, minf(alpha + 0.2, 1.0)))
+	_draw_arrow_head(tip, dir, line_color, scale_factor)
 
 
 func _draw_arrow_head(tip: Vector2, direction: Vector2, color: Color, scale_factor: float) -> void:
 	if direction.length() < 0.001:
 		direction = Vector2.RIGHT
-	var side: Vector2 = Vector2(-direction.y, direction.x)
-	var size_arrow: float = 10.0 * scale_factor
-	var p1: Vector2 = tip - direction * size_arrow + side * (size_arrow * 0.55)
-	var p2: Vector2 = tip - direction * size_arrow - side * (size_arrow * 0.55)
+	var dir: Vector2 = direction.normalized()
+	var side: Vector2 = Vector2(-dir.y, dir.x)
+	var size_arrow: float = 12.0 * scale_factor
+	var wing: float = size_arrow * 0.6
+	var base_center: Vector2 = tip - dir * size_arrow
+	var p1: Vector2 = base_center + side * wing
+	var p2: Vector2 = base_center - side * wing
+	# outline for readability
+	var outline := Color(0, 0, 0, color.a * 0.55)
+	drawing.draw_line(p1, tip, outline, 2.0, true)
+	drawing.draw_line(p2, tip, outline, 2.0, true)
+	drawing.draw_line(p1, p2, outline, 2.0, true)
 	drawing.draw_colored_polygon(PackedVector2Array([tip, p1, p2]), color)

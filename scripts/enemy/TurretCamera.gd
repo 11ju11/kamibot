@@ -92,6 +92,17 @@ func _is_player_visible(area: Node) -> bool:
 
 
 func _has_line_of_sight(area: Node2D) -> bool:
-	var query := PhysicsRayQueryParameters2D.create(eye.global_position, area.global_position, 1)
-	query.exclude = [area.get_parent().get_rid()]
+	if area == null:
+		return false
+	var from_pos: Vector2 = eye.global_position if eye != null else global_position
+	var query := PhysicsRayQueryParameters2D.create(from_pos, area.global_position, 1) # world/tiles only
+	query.collide_with_areas = false
+	query.collide_with_bodies = true
+	var exclude: Array[RID] = []
+	var owner_node := area.get_parent()
+	if owner_node is CollisionObject2D:
+		exclude.append((owner_node as CollisionObject2D).get_rid())
+	if area is CollisionObject2D:
+		exclude.append((area as CollisionObject2D).get_rid())
+	query.exclude = exclude
 	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()

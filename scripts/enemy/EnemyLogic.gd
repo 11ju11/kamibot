@@ -31,25 +31,27 @@ func _physics_process(delta: float) -> void:
 	if not inside_walk_range:
 		_orient_self()
 
-	# if player becomes invisible while being chased, lose sight
-	if state == "Attacking" and _is_target_invisible():
+	# if player becomes invisible or goes behind walls while being chased, lose sight
+	if state == "Attacking" and not _can_detect_player(target_player):
 		_lose_target()
 	# if player becomes visible again while already inside the cone, area_entered won't fire
 	elif state == "Searching" and vision_cone.monitoring:
 		for area in vision_cone.get_overlapping_areas():
-			if area.is_in_group("Player") and not _is_area_invisible(area):
+			if area.is_in_group("Player") and _can_detect_player(area):
 				_on_cone_of_vision_area_entered(area)
 				break
 
 	if state == "Searching":
 		_apply_movement(delta)
 	elif state == "Attacking":
-		if not _is_target_invisible():
+		if target_player != null and _can_detect_player(target_player):
 			if attack_cooldown.is_stopped():
 				_shoot_at_target()
 
-			if inside_walk_range and target_player != null:
+			if inside_walk_range:
 				direction = signf(target_player.global_position.x - global_position.x)
+		else:
+			_lose_target()
 
 		_apply_movement(delta)
 
@@ -75,6 +77,8 @@ func _apply_movement(delta: float) -> void:
 
 
 func _shoot_at_target() -> void:
+	if target_player == null:
+		return
 	var bullet = BULLET_SCENE.instantiate()
 	bullet.position = enemy.global_position
 	var angle_to_player: float = bullet.get_angle_to(target_player.global_position)
@@ -103,7 +107,7 @@ func _on_walk_til_here_area_entered(area: Area2D) -> void:
 
 
 func _on_cone_of_vision_area_entered(area: Area2D) -> void:
-	if _is_area_invisible(area):
+	if not _can_detect_player(area):
 		return
 	target_player = area
 	state = "Attacking"
@@ -126,6 +130,10 @@ func _lose_target() -> void:
 	_orient_self()
 
 
+func _can_detect_player(area: Node) -> bool:
+	return not _is_area_invisible(area) and _has_line_of_sight(area)
+
+
 func _is_target_invisible() -> bool:
 	return _is_area_invisible(target_player)
 
@@ -137,3 +145,27 @@ func _is_area_invisible(area: Node) -> bool:
 	if owner_node.has_method("is_invisible"):
 		return owner_node.is_invisible()
 	return owner_node.is_in_group("Invisible")
+
+
+func _has_line_of_sight(area: Node) -> bool:
+	if area == null:
+		return false
+	if not (area is Node2D):
+		return false
+	var target := area as Node2D
+	var space := get_world_2d().direct_space_state
+	var from := global_position
+	var to := target.global_position
+	var query := PhysicsRayQueryParameters2D.create(from, to, 1) # world/tiles only
+	query.collide_with_areas = false
+	query.collide_with_bodies = true
+	var exclude: Array[RID] = []
+	exclude.append(get_rid())
+	if target is CollisionObject2D:
+		exclude.append((target as CollisionObject2D).get_rid())
+	var owner_node := target.get_parent()
+	if owner_node is CollisionObject2D:
+		exclude.append((owner_node as CollisionObject2D).get_rid())
+	query.exclude = exclude
+	var hit := space.intersect_ray(query)
+	return hit.is_empty()

@@ -83,6 +83,7 @@ scale = Vector2(0.9999995, 0.9999995)
 shape = SubResource("RectangleShape2D_rvlsc")
 
 [node name="Sprite2D" type="Sprite2D" parent="WalkTilHere" unique_id=84443010]
+visible = false
 modulate = Color(0, 0, 1, 1)
 scale = Vector2(3.3593748, 0.15624999)
 texture = ExtResource("1_nj8y5")

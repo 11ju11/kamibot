@@ -326,7 +326,7 @@ anchor_right = 0.75
 anchor_bottom = 0.97
 theme_override_colors/font_color = Color(0.8, 0.85, 1, 0.6)
 theme_override_font_sizes/font_size = 15
-text = "Clique numa habilidade pra equipar  â€¢  1 slot de cada cor"
+text = "Clique numa habilidade pra equipar - 1 slot de cada cor"
 horizontal_alignment = 1
 vertical_alignment = 1
 
