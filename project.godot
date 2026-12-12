@@ -11,12 +11,13 @@ config_version=5
 [application]
 
 config/name="Kamibot"
-run/main_scene="uid://jpyghokwa3op"
+run/main_scene="uid://colu5bx4qa17n"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
+Sound="*res://scripts/autoload/Sound.gd"
 Loadout="*res://scripts/autoload/Loadout.gd"
 
 [display]

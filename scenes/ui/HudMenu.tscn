@@ -4,44 +4,38 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="2_pause"]
 
 [sub_resource type="StyleBoxFlat" id="PanelBg"]
-content_margin_left = 10.0
+content_margin_left = 12.0
 content_margin_top = 8.0
-content_margin_right = 10.0
+content_margin_right = 12.0
 content_margin_bottom = 8.0
-bg_color = Color(0.04, 0.08, 0.12, 0.72)
+bg_color = Color(0.08, 0.09, 0.08, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.55, 0.58, 0.55, 0.95)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="ScreenBg"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.45, 0.56, 0.36, 0.95)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.35, 0.9, 1.0, 0.55)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-
-[sub_resource type="StyleBoxFlat" id="EnergyFill"]
-bg_color = Color(0.35, 0.9, 1.0, 0.95)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.8, 1, 1, 0.35)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="EnergyBg"]
-bg_color = Color(0.08, 0.12, 0.16, 0.9)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.2, 0.35, 0.45, 0.9)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+border_color = Color(0.2, 0.28, 0.16, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxFlat" id="Normal"]
 content_margin_left = 14.0
@@ -85,29 +79,59 @@ script = ExtResource("1_botao")
 [node name="EnergyPanel" type="PanelContainer" parent="."]
 offset_left = 12.0
 offset_top = 12.0
-offset_right = 236.0
-offset_bottom = 56.0
+offset_right = 210.0
+offset_bottom = 84.0
 theme_override_styles/panel = SubResource("PanelBg")
 
 [node name="VBox" type="VBoxContainer" parent="EnergyPanel"]
 layout_mode = 2
-theme_override_constants/separation = 2
+theme_override_constants/separation = 4
 
-[node name="EnergyBar" type="ProgressBar" parent="EnergyPanel/VBox"]
-custom_minimum_size = Vector2(200, 16)
+[node name="TopRow" type="HBoxContainer" parent="EnergyPanel/VBox"]
 layout_mode = 2
-theme_override_styles/background = SubResource("EnergyBg")
-theme_override_styles/fill = SubResource("EnergyFill")
-max_value = 100.0
-value = 100.0
-show_percentage = false
+theme_override_constants/separation = 8
 
-[node name="EnergyLabel" type="Label" parent="EnergyPanel/VBox"]
+[node name="StatusLabel" type="Label" parent="EnergyPanel/VBox/TopRow"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.82, 0.93, 1, 0.9)
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 11
-text = "ENERGIA" 
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.7, 0.85, 0.75, 0.8)
+theme_override_font_sizes/font_size = 8
+text = "KAMIBOT CRONO"
+horizontal_alignment = 0
+
+[node name="FastLabel" type="Label" parent="EnergyPanel/VBox/TopRow"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.25, 1)
+theme_override_font_sizes/font_size = 12
+text = ">>"
+
+[node name="Screen" type="PanelContainer" parent="EnergyPanel/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("ScreenBg")
+
+[node name="EnergyLabel" type="Label" parent="EnergyPanel/VBox/Screen"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.12, 0.2, 0.1, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 22
+text = "03:00.00"
+horizontal_alignment = 1
+
+[node name="SubLabel" type="Label" parent="EnergyPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.93, 1, 0.8)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 9
+text = "TEMPO ATE DETONACAO"
+horizontal_alignment = 1
+
+[node name="TimerFx" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
 
 [node name="BotaoMenu" type="Button" parent="."]
 anchors_preset = 1

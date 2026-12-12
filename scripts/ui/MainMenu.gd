@@ -23,7 +23,7 @@ func _ready() -> void:
 	Loadout.tutorial_mode = false
 	Loadout.tutorial_yellow = ""
 
-	_buttons = [new_game, tutorial, continue_game, controls, quit]
+	_buttons = [new_game, continue_game, tutorial, controls, quit]
 
 	new_game.pressed.connect(_new_game)
 	tutorial.pressed.connect(_open_tutorial)

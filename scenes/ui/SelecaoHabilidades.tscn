@@ -199,6 +199,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="RoboSprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(576, 356)
+scale = Vector2(0.3, 0.3)
+
 [node name="Cabecalho" type="PanelContainer" parent="."]
 layout_mode = 1
 anchor_left = 0.38
@@ -322,7 +326,7 @@ anchor_right = 0.75
 anchor_bottom = 0.97
 theme_override_colors/font_color = Color(0.8, 0.85, 1, 0.6)
 theme_override_font_sizes/font_size = 15
-text = "Clique numa habilidade pra equipar  •  1 slot de cada cor"
+text = "Clique numa habilidade pra equipar  â€¢  1 slot de cada cor"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -363,3 +367,4 @@ theme_override_styles/pressed = SubResource("JogarPressionado")
 theme_override_styles/disabled = SubResource("JogarDesativado")
 theme_override_styles/focus = SubResource("Foco")
 text = "JOGAR"
+

@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/gameplay/SpikeTrap.tscn" id="8_spiketrap"]
 [ext_resource type="PackedScene" path="res://scenes/gameplay/TurretCamera.tscn" id="9_turretcam"]
 [ext_resource type="Shader" uid="uid://bddh2o7s6315h" path="res://assets/shaders/glitch_double_vision.gdshader" id="10_glitch"]
+[ext_resource type="Script" uid="uid://c242kdnct7wyw" path="res://scripts/gameplay/LevelEnd.gd" id="11_levelend"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_glitch"]
 shader = ExtResource("10_glitch")
@@ -16,6 +17,9 @@ shader_parameter/pixel_size = 1.5
 shader_parameter/vhs_intensity = 0.8
 shader_parameter/opacity = 0.08
 shader_parameter/double_vision_split = 0.0015
+
+[sub_resource type="RectangleShape2D" id="LevelEndShape"]
+size = Vector2(566, 223)
 
 [node name="Root" type="Node2D" unique_id=131606945]
 script = ExtResource("1_kldst")
@@ -238,3 +242,22 @@ scale = Vector2(0.45, 0.45)
 position = Vector2(3864.9998, -595.99994)
 rotation = -4.728097
 scale = Vector2(0.435, 0.435)
+
+[node name="LevelEnd" type="Area2D" parent="." unique_id=2046720010]
+position = Vector2(3865, -420)
+collision_layer = 0
+script = ExtResource("11_levelend")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelEnd" unique_id=437757389]
+position = Vector2(573, -172.5)
+shape = SubResource("LevelEndShape")
+
+[node name="Label" type="Label" parent="LevelEnd" unique_id=1830215792]
+offset_left = -48.0
+offset_top = -110.0
+offset_right = 52.0
+offset_bottom = -84.0
+theme_override_colors/font_color = Color(1, 0.95, 0.6, 1)
+theme_override_font_sizes/font_size = 16
+text = "SAIDA"
+horizontal_alignment = 1

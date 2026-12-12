@@ -7,14 +7,20 @@ extends CharacterBody2D
 @onready var spawn: Node2D = $".."
 @onready var enemy: CharacterBody2D = $"."
 @onready var attack_cooldown: Timer = $"../AttackCooldown"
+@onready var anim: AnimatedSprite2D = get_node_or_null("AnimatedSprite2D")
 
-var inside_walk_range := true
+var inside_walk_range: bool = true
 var target_player: Node2D = null
-var state := "Searching" # Searching / Attacking
+var state: String = "Searching" # Searching / Attacking
 
 const BULLET_SCENE := preload("uid://pajnn35va7x3")
 const SPEED := 100.0
-var direction := 1.0
+var direction: float = 1.0
+
+
+func _ready() -> void:
+	if anim != null and anim.sprite_frames != null and anim.sprite_frames.has_animation("walk"):
+		anim.play("walk")
 
 
 func _process(_delta: float) -> void:
@@ -47,7 +53,17 @@ func _physics_process(delta: float) -> void:
 
 		_apply_movement(delta)
 
+	_update_visuals()
 	move_and_slide()
+
+
+func _update_visuals() -> void:
+	# Sprite art is "andando_para_esquerda"; flip when moving right.
+	if anim != null:
+		if absf(direction) > 0.01:
+			anim.flip_h = direction > 0.0
+		if anim.sprite_frames != null and anim.sprite_frames.has_animation("walk") and not anim.is_playing():
+			anim.play("walk")
 
 
 func _apply_movement(delta: float) -> void:

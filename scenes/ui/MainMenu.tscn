@@ -193,16 +193,16 @@ offset_bottom = 23.0
 mouse_filter = 2
 color = Color(1, 0.72, 0.28, 1)
 
-[node name="TutorialButton" type="Button" parent="PixelView/UIViewport/UI"]
+[node name="ContinueButton" type="Button" parent="PixelView/UIViewport/UI"]
 layout_mode = 0
 offset_left = 36.0
 offset_top = 192.0
 offset_right = 276.0
 offset_bottom = 218.0
-text = "TUTORIAL"
+text = "CONTINUAR"
 script = ExtResource("10_menu")
 
-[node name="Accent" type="ColorRect" parent="PixelView/UIViewport/UI/TutorialButton"]
+[node name="Accent" type="ColorRect" parent="PixelView/UIViewport/UI/ContinueButton"]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_top = 3.0
@@ -211,16 +211,16 @@ offset_bottom = 23.0
 mouse_filter = 2
 color = Color(1, 0.72, 0.28, 1)
 
-[node name="ContinueButton" type="Button" parent="PixelView/UIViewport/UI"]
+[node name="TutorialButton" type="Button" parent="PixelView/UIViewport/UI"]
 layout_mode = 0
 offset_left = 36.0
 offset_top = 222.0
 offset_right = 276.0
 offset_bottom = 248.0
-text = "CONTINUAR"
+text = "TUTORIAL"
 script = ExtResource("10_menu")
 
-[node name="Accent" type="ColorRect" parent="PixelView/UIViewport/UI/ContinueButton"]
+[node name="Accent" type="ColorRect" parent="PixelView/UIViewport/UI/TutorialButton"]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_top = 3.0

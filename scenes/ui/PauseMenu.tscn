@@ -76,7 +76,7 @@ theme_override_constants/separation = 10
 [node name="Title" type="Label" parent="Overlay/Center/Panel/VBox"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
-text = "PAUSADO"
+text = "MENU DE PAUSA"
 horizontal_alignment = 1
 
 [node name="ResumeButton" type="Button" parent="Overlay/Center/Panel/VBox"]

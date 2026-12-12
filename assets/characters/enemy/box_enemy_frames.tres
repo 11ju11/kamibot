@@ -1,0 +1,135 @@
+[gd_resource type="SpriteFrames" load_steps=26 format=3]
+[ext_resource type="Texture2D" path="res://assets/characters/enemy/0000.png" id="tex1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemy/0001.png" id="tex2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemy/0002.png" id="tex3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemy/0003.png" id="tex4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemy/0004.png" id="tex5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemy/0005.png" id="tex6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemy/0006.png" id="tex7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemy/0007.png" id="tex8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemy/0008.png" id="tex9"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemy/0009.png" id="tex10"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemy/0010.png" id="tex11"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemy/0011.png" id="tex12"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemy/0012.png" id="tex13"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemy/0013.png" id="tex14"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemy/0014.png" id="tex15"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemy/0015.png" id="tex16"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemy/0016.png" id="tex17"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemy/0017.png" id="tex18"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemy/0018.png" id="tex19"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemy/0019.png" id="tex20"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemy/0020.png" id="tex21"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemy/0021.png" id="tex22"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemy/0022.png" id="tex23"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemy/0023.png" id="tex24"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemy/0024.png" id="tex25"]
+
+[resource]
+animations = [{
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("tex1")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex2")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex3")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex4")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex5")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex6")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex7")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex8")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex9")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex10")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex11")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex12")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex13")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex14")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex15")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex16")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex17")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex18")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex19")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex20")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex21")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex22")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex23")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex24")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("tex25")
+}
+],
+"loop": true,
+"name": &"walk",
+"speed": 18.0
+}]

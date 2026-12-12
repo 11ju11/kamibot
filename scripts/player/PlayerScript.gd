@@ -10,23 +10,24 @@ extends CharacterBody2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var damage_shape: CollisionShape2D = $DamageDetection/CollisionShape2D
 
-var is_immortal := false # true during dash
-var _current_anim := ""
+var is_immortal: bool = false # true during dash
+var _current_anim: String = ""
 
-# --- energy (used by shield and invisibility) ---
-const ENERGY_MAX := 100.0
-var energy: float = ENERGY_MAX
-const ENERGY_REGEN_PER_SEC := 30.0
+# --- timer (kamikaze countdown) ---
+const TIME_MAX: float = 180.0 # 3 minutes
+var time_left: float = TIME_MAX
+const ABILITY_TIME_DRAIN_MULT: float = 1.8 # time passes faster while using abilities
+var pending_time_popups: Array[Dictionary] = [] # { "text": "-2s", "color": Color(...) }
+var _time_up: bool = false
 
 # --- invisibility (red) ---
-var invisible := false
-const INVIS_DRAIN_PER_SEC := 40.0
+var invisible: bool = false
 
 # --- morph ball (green) ---
-var morphed := false
-const MORPH_SPEED_MULT := 0.45
-const BASE_SPRITE_SCALE := 0.078
-const MORPH_SPRITE_SCALE := 0.078
+var morphed: bool = false
+const MORPH_SPEED_MULT: float = 0.45
+const BASE_SPRITE_SCALE: float = 0.078
+const MORPH_SPRITE_SCALE: float = 0.078
 var _normal_collision_shape: Shape2D
 var _normal_damage_shape: Shape2D
 var _morph_collision_shape: Shape2D
@@ -34,43 +35,48 @@ var _morph_damage_shape: Shape2D
 
 @onready var jump_coyote: Timer = $JumpCoyote
 @onready var jump_buffer: Timer = $JumpBuffer
-const JUMP_BUFFER_TIME := 0.15
-const JUMP_COYOTE_TIME := 0.15
-var is_on_floor_now := false
-var was_on_floor := false
+const JUMP_BUFFER_TIME: float = 0.15
+const JUMP_COYOTE_TIME: float = 0.15
+var is_on_floor_now: bool = false
+var was_on_floor: bool = false
 
 # knockback (e.g. spikes). briefly disables horizontal input so the push is not cancelled.
-var knockback_time_left := 0.0
-const KNOCKBACK_DURATION := 0.25
+var knockback_time_left: float = 0.0
+const KNOCKBACK_DURATION: float = 0.25
 
-const HORIZONTAL_MAX_SPEED := 300.0
-const HORIZONTAL_ACCELERATION := 40.0
-const HORIZONTAL_DECELERATION := 100.0
-const GRAPPLE_HORIZONTAL_ACCELERATION := 100.0
+const HORIZONTAL_MAX_SPEED: float = 300.0
+const HORIZONTAL_ACCELERATION: float = 40.0
+const HORIZONTAL_DECELERATION: float = 100.0
+const GRAPPLE_HORIZONTAL_ACCELERATION: float = 100.0
 
-const JUMP_VELOCITY := -245.0
-const MAX_GRAPPLE_LAUNCH_VELOCITY := -600.0
-const PAST_MAX_GRAPPLE_LAUNCH_PENALTY := 0.7
+const JUMP_VELOCITY: float = -245.0
+const MAX_GRAPPLE_LAUNCH_VELOCITY: float = -600.0
+const PAST_MAX_GRAPPLE_LAUNCH_PENALTY: float = 0.7
 
-const GRAVITY := 300.0
-const HEAVY_GRAVITY := GRAVITY * 3.0
-const HEAVY_GRAVITY_APPLY_SPEED := JUMP_VELOCITY * 0.9
+const GRAVITY: float = 300.0
+const HEAVY_GRAVITY: float = GRAVITY * 3.0
+const HEAVY_GRAVITY_APPLY_SPEED: float = JUMP_VELOCITY * 0.9
 
 
 func _ready() -> void:
+	add_to_group("Player")
 	_normal_collision_shape = collision_shape.shape
 	_normal_damage_shape = damage_shape.shape
 	# smaller collision shapes so the morph ball can fit through tight gaps
-	_morph_collision_shape = CapsuleShape2D.new()
-	_morph_collision_shape.radius = 5.0
-	_morph_collision_shape.height = 10.0
-	_morph_damage_shape = RectangleShape2D.new()
-	_morph_damage_shape.size = Vector2(8, 8)
+	var morph_collision := CapsuleShape2D.new()
+	morph_collision.radius = 5.0
+	morph_collision.height = 10.0
+	_morph_collision_shape = morph_collision
+	var morph_damage := RectangleShape2D.new()
+	morph_damage.size = Vector2(8, 8)
+	_morph_damage_shape = morph_damage
 	anim.scale = Vector2(BASE_SPRITE_SCALE, BASE_SPRITE_SCALE)
+	anim.rotation = 0.0
 
 
 func _physics_process(delta: float) -> void:
 	_update_abilities(delta)
+	_update_timer(delta)
 
 	# during dash ignore gravity and input, just move in dash direction
 	if dash.dashing:
@@ -123,10 +129,10 @@ func _physics_process(delta: float) -> void:
 	was_on_floor = is_on_floor_now
 
 	# Horizontal movement
-	var direction := Input.get_axis("Left", "Right")
+	var direction: float = Input.get_axis("Left", "Right")
 	var speed_mult: float = MORPH_SPEED_MULT if morphed else 1.0
-	var max_speed := HORIZONTAL_MAX_SPEED * speed_mult
-	var accel := HORIZONTAL_ACCELERATION * speed_mult
+	var max_speed: float = HORIZONTAL_MAX_SPEED * speed_mult
+	var accel: float = HORIZONTAL_ACCELERATION * speed_mult
 	if knockback_time_left > 0.0:
 		pass # keep knockback impulse; don't let walk input cancel it immediately
 	elif not grapple_logic.attached:
@@ -145,7 +151,7 @@ func _physics_process(delta: float) -> void:
 
 # ---- animation ----
 func _update_animation() -> void:
-	var next_anim := "idle"
+	var next_anim: String = "idle"
 
 	if morphed:
 		next_anim = "morph_ball"
@@ -177,12 +183,18 @@ func _update_animation() -> void:
 
 	_sync_anim_speed(_current_anim)
 
+	# keep sprite upright in morph mode (no rotation/spin)
+	anim.rotation = 0.0
+
 	# flip: dash faces mouse direction; other anims face movement
 	if dash.dashing:
-		var mouse_dir := global_position.direction_to(get_global_mouse_position()).x
+		var mouse_dir: float = global_position.direction_to(get_global_mouse_position()).x
 		if absf(mouse_dir) > 0.01:
 			# dash art is drawn facing left; flip when aiming right
 			anim.flip_h = mouse_dir > 0.0
+	elif morphed:
+		# keep orientation stable while rolling (rotation carries the motion)
+		anim.flip_h = false
 	elif velocity.x < -1.0:
 		anim.flip_h = true
 	elif velocity.x > 1.0:
@@ -194,6 +206,8 @@ func jump() -> void:
 	jump_coyote.stop()
 	jump_buffer.stop()
 	State = "Jumping"
+	if has_node("/root/Sound"):
+		get_node("/root/Sound").play_jump()
 
 
 func apply_gravity_penalty_after_grapple() -> void:
@@ -206,21 +220,17 @@ func apply_gravity_penalty_after_grapple() -> void:
 func _update_abilities(delta: float) -> void:
 	_update_invisibility(delta)
 	_update_morph()
-	_regen_energy(delta)
 	_update_ability_visuals()
 
 
-func _update_invisibility(delta: float) -> void:
+func _update_invisibility(_delta: float) -> void:
 	if not Loadout.can_use("invisibilidade"):
 		if invisible:
 			_set_invisible(false)
 		return
-	var wants_invisible: bool = Input.is_action_pressed("Invisibility") and energy > 0.0
+	var wants_invisible: bool = Input.is_action_pressed("Invisibility") and time_left > 0.0
 	if wants_invisible:
 		_set_invisible(true)
-		energy = maxf(energy - INVIS_DRAIN_PER_SEC * delta, 0.0)
-		if energy <= 0.0:
-			_set_invisible(false)
 	else:
 		_set_invisible(false)
 
@@ -254,22 +264,22 @@ func _update_morph() -> void:
 func _can_unmorph() -> bool:
 	# make sure the normal collision shape fits before standing back up.
 	# shift the test upward by the size difference so floor contact doesn't block unmorph.
-	var space := get_world_2d().direct_space_state
+	var space: PhysicsDirectSpaceState2D = get_world_2d().direct_space_state
 	var params := PhysicsShapeQueryParameters2D.new()
 	params.shape = _normal_collision_shape
 
-	var up_offset := 0.0
-	var normal_rect := _normal_collision_shape.get_rect()
-	var morph_rect := _morph_collision_shape.get_rect()
+	var up_offset: float = 0.0
+	var normal_rect: Rect2 = _normal_collision_shape.get_rect()
+	var morph_rect: Rect2 = _morph_collision_shape.get_rect()
 	up_offset = maxf(normal_rect.size.y - morph_rect.size.y, 0.0)
 
-	var test_transform := global_transform
+	var test_transform: Transform2D = global_transform
 	test_transform.origin.y -= up_offset
 	params.transform = test_transform
 	params.collide_with_bodies = true
 	params.collide_with_areas = false
 	params.exclude = [self.get_rid()]
-	var result := space.intersect_shape(params, 1)
+	var result: Array = space.intersect_shape(params, 1)
 	return result.is_empty()
 
 
@@ -290,6 +300,7 @@ func _set_morphed(value: bool) -> void:
 		damage_shape.position.y = 0.0
 		_current_anim = ""
 	anim.scale = Vector2(BASE_SPRITE_SCALE, BASE_SPRITE_SCALE)
+	anim.rotation = 0.0
 
 
 func _get_horizontal_max_speed() -> float:
@@ -300,35 +311,41 @@ func _sync_anim_speed(anim_name: String) -> void:
 	# Keep locomotion animation visually in step with movement speed.
 	match anim_name:
 		"walk", "run":
-			var speed_ratio := clampf(absf(velocity.x) / maxf(_get_horizontal_max_speed(), 1.0), 0.35, 1.4)
+			var speed_ratio: float = clampf(absf(velocity.x) / maxf(_get_horizontal_max_speed(), 1.0), 0.35, 1.4)
 			anim.speed_scale = speed_ratio
 		"morph_ball":
-			var speed_ratio := clampf(absf(velocity.x) / maxf(_get_horizontal_max_speed(), 1.0), 0.2, 1.2)
-			anim.speed_scale = speed_ratio
+			var speed_ratio_morph: float = clampf(absf(velocity.x) / maxf(_get_horizontal_max_speed(), 1.0), 0.2, 1.2)
+			anim.speed_scale = speed_ratio_morph
 		"dash":
 			anim.speed_scale = 1.1
 		_:
 			anim.speed_scale = 1.0
 
 
-func _regen_energy(delta: float) -> void:
-	# regenerate only when not actively draining energy
-	var is_draining: bool = invisible or (shield != null and shield.has_method("is_active") and shield.is_active())
-	if not is_draining:
-		energy = minf(energy + ENERGY_REGEN_PER_SEC * delta, ENERGY_MAX)
+func _update_timer(delta: float) -> void:
+	if _time_up:
+		return
+	var drain: float = delta
+	if is_using_ability():
+		drain *= ABILITY_TIME_DRAIN_MULT
+	time_left = maxf(time_left - drain, 0.0)
+	if time_left <= 0.0:
+		_time_up = true
+		_on_time_up()
 
 
-func consume_energy(amount: float) -> bool:
-	# used by shield (per-second drain). returns whether energy remains.
-	if energy <= 0.0:
-		energy = 0.0
-		return false
-	energy = maxf(energy - amount, 0.0)
-	return energy > 0.0
+func _on_time_up() -> void:
+	# Kamikaze timer expired: restart the level.
+	get_tree().call_deferred("reload_current_scene")
 
 
-func has_energy() -> bool:
-	return energy > 0.0
+func has_time() -> bool:
+	return time_left > 0.0
+
+
+func is_using_ability() -> bool:
+	var shield_active: bool = shield != null and shield.has_method("is_active") and shield.is_active()
+	return invisible or shield_active
 
 
 func is_invisible() -> bool:
@@ -350,13 +367,30 @@ func _update_ability_visuals() -> void:
 # ---- damage / knockback ----
 # no health bar yet, so we just count hits for testing
 
-var damage_taken_count := 0
+var damage_taken_count: int = 0
 
 func take_damage() -> void:
 	if is_immortal:
 		return
 	damage_taken_count += 1
-	print("took damage " + str(damage_taken_count))
+	var penalty: int = randi_range(1, 3)
+	_apply_time_penalty(penalty)
+	if has_node("/root/Sound"):
+		get_node("/root/Sound").play_hurt()
+	print("took damage " + str(damage_taken_count) + " (-" + str(penalty) + "s)")
+
+
+func _apply_time_penalty(seconds: int) -> void:
+	if _time_up:
+		return
+	time_left = maxf(time_left - float(seconds), 0.0)
+	pending_time_popups.append({
+		"text": "-" + str(seconds) + "s",
+		"color": Color(1.0, 0.35, 0.3, 1.0)
+	})
+	if time_left <= 0.0:
+		_time_up = true
+		_on_time_up()
 
 
 func apply_knockback(force: Vector2) -> void:

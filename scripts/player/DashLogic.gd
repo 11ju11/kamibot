@@ -45,6 +45,8 @@ func _start_dash() -> void:
 	has_charge = false
 	dash_time_left = DURATION
 	player.set_immortal(true)
+	if has_node("/root/Sound"):
+		get_node("/root/Sound").play_dash()
 
 
 func _end_dash() -> void:
